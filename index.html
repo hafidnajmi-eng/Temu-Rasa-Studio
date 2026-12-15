@@ -1850,6 +1850,10 @@
       .chef-perf-table td:last-child::before {
         display: inline;
       }
+
+      .chef-perf-table .chef-cell {
+        justify-content: flex-end;
+      }
     }
 
     @media (max-width: 639px) {
@@ -2594,6 +2598,19 @@
       return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
     }
     function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function normalizeAssetPath(url, fallback) {
+      let u = String(url || "").trim();
+      if (!u) return fallback || "";
+      if (u.startsWith("/assets/")) u = u.slice(1);
+      if (u.startsWith("assets/") && /\.(jpg|jpeg|png)$/i.test(u)) {
+        u = u.replace(/\.(jpg|jpeg|png)$/i, ".webp");
+      }
+      return u;
+    }
+    function chefPhoto(c) {
+      const def = DEFAULT_CHEFS.find(d => d.baker_id === (c && c.baker_id)) || DEFAULT_CHEFS[0];
+      return normalizeAssetPath(c && c.photo_url, def.photo_url);
+    }
     function renderStars(r) {
       const f = Math.round(Number(r || 5));
       let h = '<span class="star-row">';
@@ -2847,7 +2864,7 @@
       grid.innerHTML = list.map(s => `
         <article class="ws-tile">
           <div class="ws-img-wrap" onclick="openDrawer('${s.code}')">
-            <img src="${s.image}" alt="${esc(s.name)}" loading="lazy" />
+            <img src="${normalizeAssetPath(s.image, 'assets/dish-pastry.webp')}" alt="${esc(s.name)}" decoding="async" />
             <span class="ws-code">${s.code}</span>
           </div>
           <div class="ws-body">
@@ -3550,11 +3567,11 @@
 
       document.getElementById("chefPerfBody").innerHTML = (rep.chefPerformance || []).map(c => `
         <tr>
-          <td data-label="Chef"><div style="display:flex; align-items:center; gap:10px;"><img src="${c.photo_url}" alt="${esc(c.name)}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" /><strong>${esc(c.name)}</strong></div></td>
-          <td data-label="Specialty">${esc(c.specialty)}</td>
-          <td data-label="Completed">${c.completed} classes</td>
-          <td data-label="Revenue"><strong>${formatIDR(c.revenue)}</strong></td>
-          <td data-label="Rating">${renderStars(c.rating)} <strong style="margin-left:4px;">${c.rating}</strong></td>
+          <td data-label="Chef"><div class="chef-cell" style="display:flex; align-items:center; gap:10px;"><img src="${chefPhoto(c)}" alt="${esc(c.name)}" style="width:32px; height:32px; border-radius:50%; object-fit:cover; flex-shrink:0;" /><strong>${esc(c.name)}</strong></div></td>
+          <td data-label="Specialty"><div class="cell-val">${esc(c.specialty)}</div></td>
+          <td data-label="Completed"><div class="cell-val">${c.completed} classes</div></td>
+          <td data-label="Revenue"><div class="cell-val"><strong>${formatIDR(c.revenue)}</strong></div></td>
+          <td data-label="Rating"><div class="chef-cell" style="display:flex; align-items:center; gap:4px;">${renderStars(c.rating)} <strong>${c.rating}</strong></div></td>
         </tr>
       `).join("");
     }
@@ -3568,12 +3585,16 @@
       renderReviews();
       try {
         const [svcs, chefs] = await Promise.all([apiGet("getServices"), apiGet("getBarbers")]);
-        if (Array.isArray(svcs) && svcs.length) state.services = svcs.map(s => ({ ...(DEFAULT_SERVICES.find(d => d.code === s.code) || DEFAULT_SERVICES[0]), ...s }));
+        if (Array.isArray(svcs) && svcs.length) state.services = svcs.map(s => {
+          const def = DEFAULT_SERVICES.find(d => d.code === s.code) || DEFAULT_SERVICES[0];
+          const merged = { ...def, ...s };
+          merged.image = normalizeAssetPath(merged.image, def.image);
+          return merged;
+        });
         if (Array.isArray(chefs) && chefs.length) state.chefs = chefs.map(c => {
-          const merged = { ...(DEFAULT_CHEFS.find(d => d.baker_id === c.baker_id) || DEFAULT_CHEFS[0]), ...c };
-          if (merged.photo_url && merged.photo_url.startsWith("assets/") && merged.photo_url.endsWith(".jpg")) {
-            merged.photo_url = merged.photo_url.replace(/\.jpg$/, ".webp");
-          }
+          const def = DEFAULT_CHEFS.find(d => d.baker_id === c.baker_id) || DEFAULT_CHEFS[0];
+          const merged = { ...def, ...c };
+          merged.photo_url = normalizeAssetPath(merged.photo_url, def.photo_url);
           return merged;
         });
         if (IS_DEMO_MODE) {
