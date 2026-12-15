@@ -1780,13 +1780,33 @@
 
       .admin-bookings-table td {
         border-bottom: 1px solid var(--border);
-        padding: 8px 0;
+        padding: 9px 0;
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
+        align-items: center;
+        gap: 14px;
         white-space: normal !important;
         text-align: right;
+      }
+
+      .admin-bookings-table td .cell-val {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        min-width: 0;
+        flex: 1;
+        line-height: 1.35;
+      }
+
+      .admin-bookings-table td .cell-inline {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px 8px;
+        text-align: right;
+        min-width: 0;
+        flex: 1;
       }
 
       .admin-bookings-table td::before {
@@ -1842,11 +1862,12 @@
       }
 
       .brand-logo {
-        height: 48px;
+        height: 44px;
       }
 
       .brand-logo img {
-        transform: scale(1.12);
+        transform: scale(1.06);
+        transform-origin: left center;
       }
 
       main {
@@ -3446,11 +3467,11 @@
         const waTxt = encodeURIComponent(`Halo ${b.customer_name}, dari Temu Rasa Studio Margonda. Status reservasi ${b.booking_id} (${b.service_code}, ${b.date} ${b.start_time} WIB): ${b.status}.`);
         return `
           <tr>
-            <td data-label="Booking ID" style="white-space:nowrap;">${esc(b.booking_id)}</td>
-            <td data-label="Schedule" style="white-space:nowrap;"><div>${b.date}</div><div style="color:var(--text-muted);">${b.start_time} - ${b.end_time} WIB</div></td>
-            <td data-label="Student"><div>${esc(b.customer_name)}</div><div style="color:var(--text-muted);">${b.wa_number}</div>${b.notes ? `<div style="color:var(--accent);">${esc(b.notes)}</div>` : ""}</td>
-            <td data-label="Workshop"><div>${b.service_code} ${s ? esc(s.name) : ""}</div><div style="color:var(--text-muted);">${c ? esc(c.name) : b.barber_id}</div></td>
-            <td data-label="Price" style="white-space:nowrap;">${formatIDR(b.price)}</td>
+            <td data-label="Booking ID" style="white-space:nowrap;"><div class="cell-val">${esc(b.booking_id)}</div></td>
+            <td data-label="Schedule" style="white-space:nowrap;"><div class="cell-inline"><span>${b.date}</span> <span style="color:var(--text-muted);">| ${b.start_time} - ${b.end_time} WIB</span></div></td>
+            <td data-label="Student"><div class="cell-val"><div>${esc(b.customer_name)} <span style="color:var(--text-muted);">| ${b.wa_number}</span></div>${b.notes ? `<div style="color:var(--accent); font-size:0.8rem;">${esc(b.notes)}</div>` : ""}</div></td>
+            <td data-label="Workshop"><div class="cell-val"><div>${b.service_code} ${s ? esc(s.name) : ""}</div><div style="color:var(--text-muted); font-size:0.8rem;">${c ? esc(c.name) : b.barber_id}</div></div></td>
+            <td data-label="Price" style="white-space:nowrap;"><div class="cell-val">${formatIDR(b.price)}</div></td>
             <td data-label="Status"><select class="status-select" onchange="changeStatus('${b.booking_id}', this.value)">${["Pending", "Confirmed", "Done", "Cancelled"].map(st => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
             <td data-label="Action"><a href="https://wa.me/${b.wa_number}?text=${waTxt}" target="_blank" rel="noopener" class="btn btn-wa btn-sm"><i class="bi bi-whatsapp"></i> Chat WA</a></td>
           </tr>
