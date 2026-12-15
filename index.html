@@ -3208,6 +3208,9 @@
        INIT
        ============================================================ */
     async function loadInit() {
+      renderCategoryStrip();
+      renderCatalog();
+      renderReviews();
       try {
         const [svcs, chefs] = await Promise.all([apiGet("getServices"), apiGet("getBarbers")]);
         if (Array.isArray(svcs) && svcs.length) state.services = svcs.map(s => ({ ...(DEFAULT_SERVICES.find(d => d.code === s.code) || DEFAULT_SERVICES[0]), ...s }));
@@ -3220,8 +3223,10 @@
             if (Array.isArray(revs)) state.reviews = revs;
           } catch (_) { }
         }
-      } catch (e) { toast("Offline mode active: " + e.message); }
-      renderCategoryStrip(); renderCatalog(); renderReviews();
+        renderCategoryStrip();
+        renderCatalog();
+        renderReviews();
+      } catch (e) { toast("Using studio catalog cache: " + e.message); }
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeReviewModal(); } });
