@@ -15,6 +15,10 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
+  <!-- Preload critical hero and logo WebP assets -->
+  <link rel="preload" as="image" href="logo-baru-tr.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/hero-studio.webp" type="image/webp" />
+
   <!-- Bootstrap Icons CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
@@ -1812,7 +1816,7 @@
     <div class="container topbar-inner">
       <div class="brand" onclick="switchTab('classes')" role="button" tabindex="0" aria-label="Temu Rasa Studio Home">
         <div class="brand-logo">
-          <img src="logo-baru-tr.png" alt="Temu Rasa Studio" />
+          <img src="logo-baru-tr.webp" alt="Temu Rasa Studio" decoding="async" />
         </div>
       </div>
 
@@ -1833,7 +1837,7 @@
          ============================================================ -->
     <section id="view-classes" class="view active">
       <div class="hero-banner">
-        <img src="assets/hero-studio.jpg" alt="Temu Rasa Studio Margonda" />
+        <img src="assets/hero-studio.webp" alt="Temu Rasa Studio Margonda" fetchpriority="high" decoding="async" />
         <div class="hero-scrim"></div>
         <div class="hero-inner">
           <div class="hero-hours">
@@ -1980,7 +1984,7 @@
     <section id="view-admin" class="view">
       <div id="adminPinGate" class="pin-box">
         <div class="brand-logo" style="height:82px; justify-content:center; margin:0 auto 14px; display:inline-flex;">
-          <img src="logo-baru-tr.png" alt="Temu Rasa Studio" style="transform:scale(1.18); transform-origin:center;" />
+          <img src="logo-baru-tr.webp" alt="Temu Rasa Studio" style="transform:scale(1.18); transform-origin:center;" decoding="async" />
         </div>
         <h2 class="page-title" style="font-size:1.45rem;">Admin Login</h2>
         <p class="page-sub" style="margin-bottom:18px;">Enter your Studio PIN to manage schedules and reports.</p>
@@ -2190,24 +2194,24 @@
     ];
 
     const DEFAULT_SERVICES = [
-      { code: "S01", name: "Express Cupcake Decorating", duration_min: 30, price: 75000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Pipe 4 floral buttercream designs using Russian and star tips", "Tint pastel creams with natural matcha and berry flavors", "Take home 4 decorated vanilla cupcakes in a gift box"] },
-      { code: "S02", name: "Japanese Strawberry Shortcake", duration_min: 60, price: 165000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Whip light genoise sponge and fresh Chantilly cream", "Layer sliced strawberries with clean crumb-coating", "Take home a whole 12cm Japanese Strawberry Shortcake"] },
-      { code: "S03", name: "Matcha Roll Cake Workshop", duration_min: 60, price: 150000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Bake crack-free Uji matcha chiffon sheet", "Fold Hokkaido cream with sweet red bean filling", "Roll tightly and take home 1 full matcha roll cake"] },
-      { code: "S04", name: "Artisan Sourdough & Milk Bun Bake", duration_min: 60, price: 145000, category: "Bread", image: "assets/dish-bread.jpg", lead_chef: "B02", syllabus: ["Shape and score cold-fermented country sourdough boules", "Bake pillowy tangzhong Hokkaido milk buns", "Take home 1 sourdough boule, 4 milk buns, and live starter"] },
-      { code: "S05", name: "Butter Croissant Rolling & Bake", duration_min: 90, price: 185000, category: "Bread", image: "assets/dish-bread.jpg", lead_chef: "B02", syllabus: ["Laminate chilled French butter with clean folds", "Cut, roll, and proof flaky croissants", "Bake golden and take home 6 butter croissants"] },
-      { code: "S06", name: "Homemade Chicken Ramen & Gyoza", duration_min: 90, price: 175000, category: "Cooking", image: "assets/dish-cooking.jpg", lead_chef: "B03", syllabus: ["Simmer rich tori paitan broth with garlic tare", "Pleat and pan-sear crispy-skirt chicken gyoza", "Assemble a complete ramen bowl with chashu and ajitama egg"] },
-      { code: "S07", name: "Japanese Curry Katsu & Bento Set", duration_min: 60, price: 140000, category: "Cooking", image: "assets/dish-cooking.jpg", lead_chef: "B03", syllabus: ["Simmer golden Japanese curry roux from scratch", "Fry crispy panko chicken katsu", "Assemble a complete bento set with sesame cabbage slaw"] },
-      { code: "S08", name: "Klepon Cake & Pandan Latte Workshop", duration_min: 45, price: 120000, category: "Dessert", image: "assets/dish-dessert-healthy.jpg", lead_chef: "B04", syllabus: ["Layer pandan sponge with melted gula aren coconut filling", "Coat with toasted grated coconut", "Make an iced espresso pandan latte with house syrup"] },
-      { code: "S09", name: "Vegan Oat Cookies & Energy Bowl", duration_min: 45, price: 115000, category: "Healthy", image: "assets/dish-dessert-healthy.jpg", lead_chef: "B05", syllabus: ["Bake chewy dairy-free dark chocolate rolled oat cookies", "Blend a thick dragonfruit berry smoothie bowl", "Top with house granola, chia seeds, and fresh berries"] },
-      { code: "S10", name: "Bestie / Couple Cake + Ramen Combo (S02 + S06)", duration_min: 90, price: 295000, category: "Package", image: "assets/dish-cooking.jpg", lead_chef: "B01", syllabus: ["Twin-station session combining S02 Shortcake and S06 Chicken Ramen", "Great for friends, couples, or weekend celebrations", "Includes dine-in ramen tasting plus a take-home shortcake box"] }
+      { code: "S01", name: "Express Cupcake Decorating", duration_min: 30, price: 75000, category: "Pastry", image: "assets/dish-pastry.webp", lead_chef: "B01", syllabus: ["Pipe 4 floral buttercream designs using Russian and star tips", "Tint pastel creams with natural matcha and berry flavors", "Take home 4 decorated vanilla cupcakes in a gift box"] },
+      { code: "S02", name: "Japanese Strawberry Shortcake", duration_min: 60, price: 165000, category: "Pastry", image: "assets/dish-pastry.webp", lead_chef: "B01", syllabus: ["Whip light genoise sponge and fresh Chantilly cream", "Layer sliced strawberries with clean crumb-coating", "Take home a whole 12cm Japanese Strawberry Shortcake"] },
+      { code: "S03", name: "Matcha Roll Cake Workshop", duration_min: 60, price: 150000, category: "Pastry", image: "assets/dish-pastry.webp", lead_chef: "B01", syllabus: ["Bake crack-free Uji matcha chiffon sheet", "Fold Hokkaido cream with sweet red bean filling", "Roll tightly and take home 1 full matcha roll cake"] },
+      { code: "S04", name: "Artisan Sourdough & Milk Bun Bake", duration_min: 60, price: 145000, category: "Bread", image: "assets/dish-bread.webp", lead_chef: "B02", syllabus: ["Shape and score cold-fermented country sourdough boules", "Bake pillowy tangzhong Hokkaido milk buns", "Take home 1 sourdough boule, 4 milk buns, and live starter"] },
+      { code: "S05", name: "Butter Croissant Rolling & Bake", duration_min: 90, price: 185000, category: "Bread", image: "assets/dish-bread.webp", lead_chef: "B02", syllabus: ["Laminate chilled French butter with clean folds", "Cut, roll, and proof flaky croissants", "Bake golden and take home 6 butter croissants"] },
+      { code: "S06", name: "Homemade Chicken Ramen & Gyoza", duration_min: 90, price: 175000, category: "Cooking", image: "assets/dish-cooking.webp", lead_chef: "B03", syllabus: ["Simmer rich tori paitan broth with garlic tare", "Pleat and pan-sear crispy-skirt chicken gyoza", "Assemble a complete ramen bowl with chashu and ajitama egg"] },
+      { code: "S07", name: "Japanese Curry Katsu & Bento Set", duration_min: 60, price: 140000, category: "Cooking", image: "assets/dish-cooking.webp", lead_chef: "B03", syllabus: ["Simmer golden Japanese curry roux from scratch", "Fry crispy panko chicken katsu", "Assemble a complete bento set with sesame cabbage slaw"] },
+      { code: "S08", name: "Klepon Cake & Pandan Latte Workshop", duration_min: 45, price: 120000, category: "Dessert", image: "assets/dish-dessert-healthy.webp", lead_chef: "B04", syllabus: ["Layer pandan sponge with melted gula aren coconut filling", "Coat with toasted grated coconut", "Make an iced espresso pandan latte with house syrup"] },
+      { code: "S09", name: "Vegan Oat Cookies & Energy Bowl", duration_min: 45, price: 115000, category: "Healthy", image: "assets/dish-dessert-healthy.webp", lead_chef: "B05", syllabus: ["Bake chewy dairy-free dark chocolate rolled oat cookies", "Blend a thick dragonfruit berry smoothie bowl", "Top with house granola, chia seeds, and fresh berries"] },
+      { code: "S10", name: "Bestie / Couple Cake + Ramen Combo (S02 + S06)", duration_min: 90, price: 295000, category: "Package", image: "assets/dish-cooking.webp", lead_chef: "B01", syllabus: ["Twin-station session combining S02 Shortcake and S06 Chicken Ramen", "Great for friends, couples, or weekend celebrations", "Includes dine-in ramen tasting plus a take-home shortcake box"] }
     ];
 
     const DEFAULT_CHEFS = [
-      { baker_id: "B01", name: "Chef Hafid", role: "Studio Founder", specialty: "Japanese Pastry & Cake", photo_url: "assets/chef-hafid.jpg", bio: "Focuses on light chiffon sponges, balanced Chantilly cream, and beginner-friendly cake decorating.", rating: 4.9 },
-      { baker_id: "B02", name: "Chef Amanda", role: "Head Baker", specialty: "Artisan Bread & Croissant", photo_url: "assets/chef-amanda.jpg", bio: "Teaches wild yeast fermentation, sourdough scoring, and flaky butter lamination for home ovens.", rating: 4.9 },
-      { baker_id: "B03", name: "Chef Fathur", role: "Savory Lead", specialty: "Savory Ramen & Bento", photo_url: "assets/chef-fathur.jpg", bio: "Specializes in rich Japanese broths, crispy panko katsu frying, and practical bento prep.", rating: 4.8 },
-      { baker_id: "B04", name: "Chef Andra", role: "Pastry & Beverage", specialty: "Indonesian Dessert & Coffee", photo_url: "assets/chef-andra.jpg", bio: "Combines pandan and palm sugar flavors with modern cafe dessert and espresso craft.", rating: 4.8 },
-      { baker_id: "B05", name: "Chef Anna", role: "Wellness Chef", specialty: "Healthy & Vegan Baking", photo_url: "assets/chef-anna.jpg", bio: "Helps students bake wholesome plant-based cookies and balanced energy bowls.", rating: 4.9 }
+      { baker_id: "B01", name: "Chef Hafid", role: "Studio Founder", specialty: "Japanese Pastry & Cake", photo_url: "assets/chef-hafid.webp", bio: "Focuses on light chiffon sponges, balanced Chantilly cream, and beginner-friendly cake decorating.", rating: 4.9 },
+      { baker_id: "B02", name: "Chef Amanda", role: "Head Baker", specialty: "Artisan Bread & Croissant", photo_url: "assets/chef-amanda.webp", bio: "Teaches wild yeast fermentation, sourdough scoring, and flaky butter lamination for home ovens.", rating: 4.9 },
+      { baker_id: "B03", name: "Chef Fathur", role: "Savory Lead", specialty: "Savory Ramen & Bento", photo_url: "assets/chef-fathur.webp", bio: "Specializes in rich Japanese broths, crispy panko katsu frying, and practical bento prep.", rating: 4.8 },
+      { baker_id: "B04", name: "Chef Andra", role: "Pastry & Beverage", specialty: "Indonesian Dessert & Coffee", photo_url: "assets/chef-andra.webp", bio: "Combines pandan and palm sugar flavors with modern cafe dessert and espresso craft.", rating: 4.8 },
+      { baker_id: "B05", name: "Chef Anna", role: "Wellness Chef", specialty: "Healthy & Vegan Baking", photo_url: "assets/chef-anna.webp", bio: "Helps students bake wholesome plant-based cookies and balanced energy bowls.", rating: 4.9 }
     ];
 
     /* ============================================================
@@ -3214,7 +3218,13 @@
       try {
         const [svcs, chefs] = await Promise.all([apiGet("getServices"), apiGet("getBarbers")]);
         if (Array.isArray(svcs) && svcs.length) state.services = svcs.map(s => ({ ...(DEFAULT_SERVICES.find(d => d.code === s.code) || DEFAULT_SERVICES[0]), ...s }));
-        if (Array.isArray(chefs) && chefs.length) state.chefs = chefs.map(c => ({ ...(DEFAULT_CHEFS.find(d => d.baker_id === c.baker_id) || DEFAULT_CHEFS[0]), ...c }));
+        if (Array.isArray(chefs) && chefs.length) state.chefs = chefs.map(c => {
+          const merged = { ...(DEFAULT_CHEFS.find(d => d.baker_id === c.baker_id) || DEFAULT_CHEFS[0]), ...c };
+          if (merged.photo_url && merged.photo_url.startsWith("assets/") && merged.photo_url.endsWith(".jpg")) {
+            merged.photo_url = merged.photo_url.replace(/\.jpg$/, ".webp");
+          }
+          return merged;
+        });
         if (IS_DEMO_MODE) {
           state.reviews = getDB().reviews || [];
         } else {

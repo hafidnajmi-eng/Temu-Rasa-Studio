@@ -37,11 +37,11 @@ function setupDatabase() {
     Baker: {
       headers: ["baker_id", "name", "specialty", "photo_url", "active"],
       rows: [
-        ["B01", "Chef Hafid", "Japanese Pastry & Cake Specialist", "assets/chef-hafid.jpg", true],
-        ["B02", "Chef Amanda", "Artisan Bread & Croissant Specialist", "assets/chef-amanda.jpg", true],
-        ["B03", "Chef Fathur", "Savory Ramen & Bento Specialist", "assets/chef-fathur.jpg", true],
-        ["B04", "Chef Andra", "Indonesian Modern Dessert & Beverage Specialist", "assets/chef-andra.jpg", true],
-        ["B05", "Chef Anna", "Healthy Meal Prep & Vegan Baking Specialist", "assets/chef-anna.jpg", true]
+        ["B01", "Chef Hafid", "Japanese Pastry & Cake Specialist", "assets/chef-hafid.webp", true],
+        ["B02", "Chef Amanda", "Artisan Bread & Croissant Specialist", "assets/chef-amanda.webp", true],
+        ["B03", "Chef Fathur", "Savory Ramen & Bento Specialist", "assets/chef-fathur.webp", true],
+        ["B04", "Chef Andra", "Indonesian Modern Dessert & Beverage Specialist", "assets/chef-andra.webp", true],
+        ["B05", "Chef Anna", "Healthy Meal Prep & Vegan Baking Specialist", "assets/chef-anna.webp", true]
       ]
     },
     Bookings: {
