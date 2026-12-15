@@ -1,0 +1,3232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Temu Rasa Studio | Margonda Cooking &amp; Baking</title>
+  <meta name="description" content="Book hands-on cooking and baking classes at Temu Rasa Studio, Margonda, Depok." />
+  <meta name="theme-color" content="#C86D51" />
+
+  <!-- Google Fonts: Fraunces (Display Titles) & Plus Jakarta Sans (Clean Readable UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <style>
+    /* ============================================================
+       TEMU RASA STUDIO | CLEAN, SCANNABLE, HUMAN-CRAFTED UI
+       ============================================================ */
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F3EDE4;
+      --border: #E5DDD1;
+      --border-strong: #CEC3B3;
+
+      --text-main: #2C2420;
+      --text-body: #574D46;
+      --text-muted: #7C7067;
+
+      --accent: #C86D51;
+      --accent-hover: #B15B41;
+      --accent-tint: #FBF1EE;
+
+      --sage: #4A6B5D;
+      --sage-hover: #3B564B;
+      --sage-tint: #EDF3F0;
+
+      --st-pending-bg: #FEF4E4;
+      --st-pending-fg: #9A5B0B;
+      --st-confirmed-bg: #EAF3EF;
+      --st-confirmed-fg: #2E5A47;
+      --st-done-bg: #E5F5EC;
+      --st-done-fg: #1E6B45;
+      --st-cancelled-bg: #FDECE9;
+      --st-cancelled-fg: #A93527;
+
+      --wa: #1D8F4E;
+      --wa-hover: #16753F;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --header-h: 76px;
+      --bottom-nav-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #181412;
+      --bg-surface: #221D1A;
+      --bg-muted: #2C2521;
+      --border: #362E29;
+      --border-strong: #4B4039;
+
+      --text-main: #F7F2EC;
+      --text-body: #C8BDB4;
+      --text-muted: #988B81;
+
+      --accent: #DC8164;
+      --accent-hover: #E79277;
+      --accent-tint: rgba(220, 129, 100, 0.14);
+
+      --sage: #6E9A87;
+      --sage-hover: #80AD9A;
+      --sage-tint: rgba(110, 154, 135, 0.16);
+
+      --st-pending-bg: rgba(224, 155, 52, 0.18);
+      --st-pending-fg: #F5C26B;
+      --st-confirmed-bg: rgba(110, 154, 135, 0.2);
+      --st-confirmed-fg: #92CBB2;
+      --st-done-bg: rgba(58, 175, 118, 0.2);
+      --st-done-fg: #7EE2B0;
+      --st-cancelled-bg: rgba(224, 95, 80, 0.2);
+      --st-cancelled-fg: #F59D92;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.55;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: calc(var(--bottom-nav-h) + 28px);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ============================================================
+       TOP NAVIGATION HEADER
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      height: 64px;
+      width: auto;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      transform: scale(1.28);
+      transform-origin: left center;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      height: var(--bottom-nav-h);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 4px env(safe-area-inset-bottom);
+    }
+
+    .mobile-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mobile-tab i {
+      font-size: 1.15rem;
+    }
+
+    .mobile-tab.active {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       COMMON UI ELEMENTS
+       ============================================================ */
+    main {
+      padding-top: 22px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .page-sub {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      margin-top: 4px;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 13px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background: var(--sage-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    .btn-wa:hover:not(:disabled) {
+      background: var(--wa-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-Pending {
+      background: var(--st-pending-bg);
+      color: var(--st-pending-fg);
+    }
+
+    .badge-Confirmed {
+      background: var(--st-confirmed-bg);
+      color: var(--st-confirmed-fg);
+    }
+
+    .badge-Done {
+      background: var(--st-done-bg);
+      color: var(--st-done-fg);
+    }
+
+    .badge-Cancelled {
+      background: var(--st-cancelled-bg);
+      color: var(--st-cancelled-fg);
+    }
+
+    .star-row {
+      display: inline-flex;
+      gap: 2px;
+      color: #D48624;
+      font-size: 0.86rem;
+    }
+
+    /* ============================================================
+       TAB 1: COMPACT HERO BANNER + SCANNABLE WORKSHOP CATALOG
+       ============================================================ */
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      background: #2C2420;
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(24, 18, 15, 0.82) 0%, rgba(24, 18, 15, 0.54) 58%, rgba(24, 18, 15, 0.25) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px;
+      color: #FFFFFF;
+      max-width: 640px;
+    }
+
+    .hero-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: rgba(255, 250, 245, 0.9);
+      margin-bottom: 18px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .search-field {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .search-field i.bi-search {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+    }
+
+    .search-field input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .cat-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-surface);
+    }
+
+    /* Clean Scannable Workshop Grid */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .ws-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .ws-tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .ws-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-muted);
+      cursor: pointer;
+    }
+
+    .ws-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ws-code {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(24, 18, 15, 0.8);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .ws-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .ws-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .ws-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .ws-name:hover {
+      color: var(--accent);
+    }
+
+    .ws-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ws-price {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Reviews List (Clean Borderless Columns) */
+    .reviews-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+
+    .review-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-quote {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .review-who {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-wrap {
+      border-top: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .faq-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-btn {
+      width: 100%;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .faq-row.open .faq-btn i {
+      transform: rotate(45deg);
+    }
+
+    .faq-btn i {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-ans {
+      display: none;
+      padding-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      max-width: 720px;
+    }
+
+    .faq-row.open .faq-ans {
+      display: block;
+    }
+
+    /* ============================================================
+       TAB 2: CLEAR 5-STEP BOOKING FLOW (RADIO LIST + SUMMARY)
+       ============================================================ */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .steps-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-chip.active {
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .step-chip.active .step-num {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-chip.done {
+      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .step-chip.done .step-num {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .booking-grid>* {
+      min-width: 0;
+    }
+
+    /* Clean Radio Selection List */
+    .radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .radio-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .radio-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .radio-item.selected {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .radio-item.selected .radio-dot {
+      border-color: var(--accent);
+    }
+
+    .radio-item.selected .radio-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .item-thumb {
+      width: 60px;
+      height: 46px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .item-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .item-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      margin-top: 2px;
+    }
+
+    .item-right {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    /* Date Strip (2-Week Clean Grid on Desktop, Horizontal Scroll on Mobile) */
+    .date-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 14px;
+      margin: 12px 0 18px;
+    }
+
+    .date-btn {
+      min-width: 72px;
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+      min-height: 86px;
+    }
+
+    .date-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .date-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .date-btn.closed {
+      opacity: 0.48;
+      background: var(--bg-muted);
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+
+    .date-num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Time Slot Grid */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
+      margin: 14px 0 22px;
+    }
+
+    .slot-btn {
+      min-height: 46px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .slot-btn.hover-span {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slot-btn.selected-start {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .slot-btn.selected-span {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slot-btn:disabled {
+      opacity: 0.38;
+      background: var(--bg-muted);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .slot-note {
+      font-size: 0.65rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* Sticky Summary Panel */
+    .summary-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .summary-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .summary-k {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .summary-v {
+      font-weight: 600;
+      text-align: right;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 8px;
+      border-top: 1.5px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    .summary-price {
+      font-size: 1.25rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.94rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.input {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .step-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Booking Confirmation Pass */
+    .confirm-pass {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .confirm-top {
+      padding: 22px 24px;
+      background: var(--sage-tint);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .confirm-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .confirm-code-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .confirm-code-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .confirm-body {
+      padding: 22px 24px;
+    }
+
+    .confirm-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .confirm-dl-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .confirm-dl-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .confirm-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-body);
+      margin-bottom: 22px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .confirm-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .confirm-links button {
+      color: var(--text-body);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .confirm-links button:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       TAB 3: CHEFS DIRECTORY
+       ============================================================ */
+    .chefs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chef-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .chef-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .chef-photo {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .slot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .slot-chip {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .slot-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       TAB 4: LOYALTY CARD & HISTORY
+       ============================================================ */
+    .lookup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 540px;
+      margin-bottom: 10px;
+    }
+
+    .lookup-row .input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .quick-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .quick-demo button {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .loyalty-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .stamp-card {
+      background: linear-gradient(135deg, #C86D51 0%, #A95036 65%, #8C3D27 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .stamps-10 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stamp-circle {
+      aspect-ratio: 1;
+      max-width: 54px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stamp-circle.filled {
+      border-style: solid;
+      border-color: #FFFFFF;
+      background: #FFFFFF;
+      color: #B15B41;
+      font-size: 1.2rem;
+    }
+
+    .progress-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #FFFFFF;
+    }
+
+    .reward-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: #2C2420;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .history-row {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       TAB 5: ADMIN PANEL
+       ============================================================ */
+    .pin-box {
+      max-width: 380px;
+      margin: 36px auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .timeline-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      min-width: 660px;
+    }
+
+    .tl-row:last-child {
+      border-bottom: none;
+    }
+
+    .tl-track {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+    }
+
+    .tl-cell {
+      padding: 5px 4px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-align: center;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+    }
+
+    .tl-cell.busy-Pending {
+      background: var(--st-pending-bg);
+      color: var(--st-pending-fg);
+    }
+
+    .tl-cell.busy-Confirmed {
+      background: var(--st-confirmed-bg);
+      color: var(--st-confirmed-fg);
+    }
+
+    .tl-cell.busy-Done {
+      background: var(--st-done-bg);
+      color: var(--st-done-fg);
+    }
+
+    .table-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--text-main);
+    }
+
+    th {
+      background: var(--bg-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-select {
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.86rem;
+      font-weight: 400;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .reports-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .report-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .chart-wrap {
+      position: relative;
+    }
+
+    .chart-tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--text-main);
+      color: var(--bg-surface);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .bar-track {
+      height: 9px;
+      border-radius: 99px;
+      background: var(--bg-muted);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 99px;
+    }
+
+    /* ============================================================
+       SLIDE-OVER DRAWER & MODAL & TOAST
+       ============================================================ */
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 15, 12, 0.5);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-bg.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: rgba(20, 15, 12, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+
+    .star-pick {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .star-pick.active {
+      color: #D48624;
+      border-color: #D48624;
+      background: rgba(212, 134, 36, 0.1);
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 80px;
+      right: 18px;
+      z-index: 160;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      pointer-events: auto;
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: var(--bg-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-msg.success {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .toast-msg.error {
+      background: #A93527;
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .workshop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reviews-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mode-pill {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 920px) {
+      body {
+        padding-bottom: 48px;
+      }
+
+      .desktop-nav {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: none;
+      }
+
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .workshop-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .reviews-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .booking-grid {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 32px;
+      }
+
+      .date-strip {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        overflow-x: visible;
+        gap: 10px;
+      }
+
+      .date-btn {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .summary-panel {
+        position: sticky;
+        top: 96px;
+      }
+
+      .chef-row {
+        grid-template-columns: 1.1fr 1.2fr 1.1fr;
+      }
+
+      .loyalty-grid {
+        grid-template-columns: 0.95fr 1.25fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .reports-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="switchTab('classes')" role="button" tabindex="0" aria-label="Temu Rasa Studio Home">
+        <div class="brand-logo">
+          <img src="logo-baru-tr.png" alt="Temu Rasa Studio" />
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-tab="classes" onclick="switchTab('classes')">Classes</button>
+        <button class="nav-tab" data-tab="book" onclick="switchTab('book')">Book</button>
+        <button class="nav-tab" data-tab="chefs" onclick="switchTab('chefs')">Chefs</button>
+        <button class="nav-tab" data-tab="loyalty" onclick="switchTab('loyalty')">Loyalty</button>
+        <button class="nav-tab" data-tab="admin" onclick="switchTab('admin')">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         TAB 1: CLASSES
+         ============================================================ -->
+    <section id="view-classes" class="view active">
+      <div class="hero-banner">
+        <img src="assets/hero-studio.jpg" alt="Temu Rasa Studio Margonda" />
+        <div class="hero-scrim"></div>
+        <div class="hero-inner">
+          <div class="hero-hours">
+            <i class="bi bi-clock"></i> Open Today 10:00 to 21:00 WIB | Margonda, Depok
+          </div>
+          <h1 class="hero-title">Hands-On Cooking &amp; Baking Studio</h1>
+          <p class="hero-text">Book a kitchen station with our 5 resident chefs. All ingredients, tools, and take-home
+            boxes are ready for you.</p>
+          <button class="btn btn-primary" onclick="startFreshBooking()">
+            <i class="bi bi-calendar-check"></i> Book a Station
+          </button>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <div>
+          <h2 class="page-title">Workshops</h2>
+          <p class="page-sub">Choose from 10 hands-on classes, from 30-minute express decorating to 90-minute artisan
+            baking.</p>
+        </div>
+        <span id="catalogCountLabel" class="tabular"
+          style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">10 classes</span>
+      </div>
+
+      <div class="filter-bar">
+        <div id="categoryStrip" class="cat-strip"></div>
+        <div class="search-field">
+          <i class="bi bi-search"></i>
+          <input id="catalogSearch" type="text" placeholder="Search class name or code..." oninput="renderCatalog()" />
+          <button id="clearSearchBtn" class="search-clear" style="display:none;" onclick="clearCatalogSearch()"
+            aria-label="Clear">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="workshopGrid" class="workshop-grid"></div>
+
+      <div class="section-bar">
+        <div>
+          <h2 class="page-title" style="font-size:1.45rem;">Verified Student Reviews</h2>
+          <p class="page-sub">Written by students after completing their studio session.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('loyalty')">Write a Review</button>
+      </div>
+      <div id="reviewsList" class="reviews-list"></div>
+
+      <h2 class="page-title" style="font-size:1.45rem; margin-bottom:12px;">Common Questions</h2>
+      <div class="faq-wrap">
+        <div class="faq-row">
+          <button type="button" class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Do I need to bring ingredients or baking tools?</span>
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <div class="faq-ans">No. Every station includes pre-weighed ingredients, stand mixers, apron, printed recipe,
+            and a take-home box.</div>
+        </div>
+        <div class="faq-row">
+          <button type="button" class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>How does the 10-Stamp Loyalty Card work?</span>
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <div class="faq-ans">Your WhatsApp number tracks every completed (Done) class automatically. At 10 stamps, you
+            unlock a free S01 Express Cupcake Decorating class.</div>
+        </div>
+        <div class="faq-row">
+          <button type="button" class="faq-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>When is the studio open?</span>
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <div class="faq-ans">Tuesday to Sunday from 10:00 to 21:00 WIB. Closed every Monday for full kitchen
+            sanitization.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: BOOK (5-STEP GUIDED WIZARD)
+         ============================================================ -->
+    <section id="view-book" class="view">
+      <div class="section-bar">
+        <div>
+          <h2 class="page-title">Book a Station</h2>
+          <p class="page-sub">Select your workshop, instructor, date, and free 30-minute time slot.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetWizard()">
+          <i class="bi bi-arrow-counterclockwise"></i> Start Over
+        </button>
+      </div>
+
+      <div id="wizardStepsBar" class="steps-bar"></div>
+
+      <div class="booking-grid">
+        <div id="wizardMain"></div>
+        <aside id="wizardSummary" class="summary-panel"></aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: CHEFS
+         ============================================================ -->
+    <section id="view-chefs" class="view">
+      <div class="section-bar">
+        <div>
+          <h2 class="page-title">Resident Chefs</h2>
+          <p id="chefsSubtitle" class="page-sub">Pick an available time slot below to book directly with your preferred
+            chef.</p>
+        </div>
+      </div>
+      <div id="chefsList" class="chefs-list"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: LOYALTY
+         ============================================================ -->
+    <section id="view-loyalty" class="view">
+      <div class="section-bar">
+        <div>
+          <h2 class="page-title">Loyalty Card &amp; History</h2>
+          <p class="page-sub">Check your 10-stamp progress and booking history using your WhatsApp number.</p>
+        </div>
+      </div>
+
+      <div class="lookup-row">
+        <input id="loyaltyWaInput" type="tel" class="input" placeholder="WhatsApp number (e.g. 081290001111)"
+          onkeydown="if(event.key==='Enter') lookupLoyalty()" />
+        <button class="btn btn-primary" onclick="lookupLoyalty()">
+          <i class="bi bi-search"></i> Check Card
+        </button>
+      </div>
+      <div class="quick-demo">
+        <span>Demo lookup:</span>
+        <button type="button" onclick="quickFillLoyalty('081290001111')">Raka Pratama (10/10 Reward)</button>
+        <button type="button" onclick="quickFillLoyalty('081380002222')">Nadia Putri (7/10)</button>
+        <button type="button" onclick="quickFillLoyalty('085670003333')">Sinta Dewi (3/10)</button>
+      </div>
+
+      <div id="loyaltyResult"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: ADMIN
+         ============================================================ -->
+    <section id="view-admin" class="view">
+      <div id="adminPinGate" class="pin-box">
+        <div class="brand-logo" style="height:82px; justify-content:center; margin:0 auto 14px; display:inline-flex;">
+          <img src="logo-baru-tr.png" alt="Temu Rasa Studio" style="transform:scale(1.18); transform-origin:center;" />
+        </div>
+        <h2 class="page-title" style="font-size:1.45rem;">Admin Login</h2>
+        <p class="page-sub" style="margin-bottom:18px;">Enter your Studio PIN to manage schedules and reports.</p>
+        <div class="field" style="text-align:left;">
+          <label for="adminPinInput">Studio PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" class="input"
+            placeholder="Demo PIN: 1234" onkeydown="if(event.key==='Enter') submitAdminLogin()" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="submitAdminLogin()">
+          <i class="bi bi-unlock"></i> Unlock Admin
+        </button>
+      </div>
+
+      <div id="adminWorkspace" style="display:none;">
+        <div class="section-bar">
+          <div>
+            <h2 class="page-title">Admin Dashboard</h2>
+            <p class="page-sub">Manage daily kitchen stations, booking statuses, and monthly reports.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="adminLogout()">
+            <i class="bi bi-lock"></i> Lock
+          </button>
+        </div>
+
+        <div class="admin-tabs">
+          <button id="adminTabSchedule" class="btn btn-primary btn-sm" onclick="switchAdminSubView('schedule')">
+            <i class="bi bi-calendar-week"></i> Schedule &amp; Bookings
+          </button>
+          <button id="adminTabReports" class="btn btn-outline btn-sm" onclick="switchAdminSubView('reports')">
+            <i class="bi bi-graph-up"></i> Financial Reports
+          </button>
+        </div>
+
+        <!-- Sub-view A -->
+        <div id="adminSubSchedule">
+          <div class="timeline-box">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong>Today's Kitchen Station Timeline</strong>
+              <span id="adminTimelineDate" style="font-size:0.82rem; color:var(--text-muted);"></span>
+            </div>
+            <div id="adminStationTimeline"></div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <div id="adminStatusFilters" class="cat-strip"></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="refreshAdminData()"><i class="bi bi-arrow-clockwise"></i>
+                Refresh</button>
+              <button class="btn btn-sage btn-sm" onclick="exportBookingsCSV()"><i class="bi bi-download"></i> Export
+                CSV</button>
+            </div>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Schedule</th>
+                  <th>Student &amp; WA</th>
+                  <th>Workshop &amp; Chef</th>
+                  <th>Price</th>
+                  <th>Status (+1 Stamp)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody" class="tabular"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-view B -->
+        <div id="adminSubReports" style="display:none;">
+          <div
+            style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <label for="reportMonthSelect" style="font-weight:600; font-size:0.9rem;">Month:</label>
+              <input id="reportMonthSelect" type="month" class="input"
+                style="width:auto; min-height:38px; padding:6px 10px;" onchange="loadFinancialReport()" />
+            </div>
+            <span style="font-size:0.82rem; color:var(--text-muted);"><i class="bi bi-check-circle"></i> Revenue counted
+              from Done classes</span>
+          </div>
+
+          <div id="reportKpiGrid" class="kpi-grid tabular"></div>
+
+          <div class="reports-grid">
+            <div class="report-box">
+              <strong style="display:block; margin-bottom:4px;">Daily Income Trend</strong>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">Hover a point to view exact IDR
+                revenue.</p>
+              <div class="chart-wrap">
+                <div id="chartTip" class="chart-tip"></div>
+                <div id="dailyIncomeChart"></div>
+              </div>
+            </div>
+
+            <div class="report-box">
+              <strong style="display:block; margin-bottom:4px;">Top 5 Best-Selling Classes</strong>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;">Ranked by completed bookings.
+              </p>
+              <div id="topClassesChart"></div>
+            </div>
+          </div>
+
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>Resident Chef</th>
+                  <th>Specialty</th>
+                  <th>Completed</th>
+                  <th>Revenue</th>
+                  <th>Avg Rating</th>
+                </tr>
+              </thead>
+              <tbody id="chefPerfBody" class="tabular"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-tab active" data-tab="classes" onclick="switchTab('classes')"><i
+        class="bi bi-grid"></i><span>Classes</span></button>
+    <button class="mobile-tab" data-tab="book" onclick="switchTab('book')"><i
+        class="bi bi-calendar-plus"></i><span>Book</span></button>
+    <button class="mobile-tab" data-tab="chefs" onclick="switchTab('chefs')"><i
+        class="bi bi-people"></i><span>Chefs</span></button>
+    <button class="mobile-tab" data-tab="loyalty" onclick="switchTab('loyalty')"><i
+        class="bi bi-award"></i><span>Loyalty</span></button>
+    <button class="mobile-tab" data-tab="admin" onclick="switchTab('admin')"><i
+        class="bi bi-shield-lock"></i><span>Admin</span></button>
+  </nav>
+
+  <!-- SYLLABUS SLIDE-OVER DRAWER -->
+  <div id="syllabusDrawer" class="drawer-bg" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <div>
+          <div id="drawerCode" style="font-size:0.78rem; font-weight:700; color:var(--sage);"></div>
+          <strong id="drawerTitle" style="font-size:1.1rem;">Workshop Details</strong>
+        </div>
+        <button class="icon-btn" style="width:36px; height:36px;" onclick="closeDrawer()" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Price per person</div>
+          <strong id="drawerPrice" class="tabular" style="font-size:1.15rem; color:var(--accent);"></strong>
+        </div>
+        <button id="drawerBookBtn" class="btn btn-primary">Book This Class</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div id="reviewModal" class="modal-bg" onclick="if(event.target===this) closeReviewModal()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <strong style="font-size:1.05rem;">Write Verified Review</strong>
+        <button class="icon-btn" style="width:34px; height:34px;" onclick="closeReviewModal()" aria-label="Close"><i
+            class="bi bi-x-lg"></i></button>
+      </div>
+      <div style="padding:18px 20px;">
+        <p id="reviewMeta" style="font-size:0.84rem; color:var(--text-body); margin-bottom:12px;"></p>
+        <label style="font-size:0.84rem; font-weight:600;">Rating (1 to 5)</label>
+        <div id="reviewStarPicker" class="star-picker"></div>
+        <div class="field" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between;">
+            <label for="reviewComment">Comment</label>
+            <span id="reviewCharCount" class="tabular" style="font-size:0.76rem; color:var(--text-muted);">0 /
+              200</span>
+          </div>
+          <textarea id="reviewComment" class="input" maxlength="200" placeholder="Share your experience..."
+            oninput="document.getElementById('reviewCharCount').textContent=this.value.length+' / 200'"></textarea>
+        </div>
+      </div>
+      <div class="drawer-foot" style="justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeReviewModal()">Cancel</button>
+        <button id="submitReviewBtn" class="btn btn-primary btn-sm" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       API CONFIGURATION
+       ============================================================ */
+    const API_URL = "https://script.google.com/macros/s/AKfycbycz75EAs_TNeOELSVUGuhTnAQzaQ9-DFT-h08LUdBxYPGeEztWtov2_fUwKTRheI1j/exec";
+    const ADMIN_WA = "6282118219225";
+    const IS_DEMO_MODE = !API_URL || API_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL";
+
+    const TIME_SLOTS_ALL = [
+      "10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+      "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
+      "16:00", "16:30", "17:00", "17:30", "18:00", "18:30",
+      "19:00", "19:30", "20:00", "20:30"
+    ];
+
+    const DEFAULT_SERVICES = [
+      { code: "S01", name: "Express Cupcake Decorating", duration_min: 30, price: 75000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Pipe 4 floral buttercream designs using Russian and star tips", "Tint pastel creams with natural matcha and berry flavors", "Take home 4 decorated vanilla cupcakes in a gift box"] },
+      { code: "S02", name: "Japanese Strawberry Shortcake", duration_min: 60, price: 165000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Whip light genoise sponge and fresh Chantilly cream", "Layer sliced strawberries with clean crumb-coating", "Take home a whole 12cm Japanese Strawberry Shortcake"] },
+      { code: "S03", name: "Matcha Roll Cake Workshop", duration_min: 60, price: 150000, category: "Pastry", image: "assets/dish-pastry.jpg", lead_chef: "B01", syllabus: ["Bake crack-free Uji matcha chiffon sheet", "Fold Hokkaido cream with sweet red bean filling", "Roll tightly and take home 1 full matcha roll cake"] },
+      { code: "S04", name: "Artisan Sourdough & Milk Bun Bake", duration_min: 60, price: 145000, category: "Bread", image: "assets/dish-bread.jpg", lead_chef: "B02", syllabus: ["Shape and score cold-fermented country sourdough boules", "Bake pillowy tangzhong Hokkaido milk buns", "Take home 1 sourdough boule, 4 milk buns, and live starter"] },
+      { code: "S05", name: "Butter Croissant Rolling & Bake", duration_min: 90, price: 185000, category: "Bread", image: "assets/dish-bread.jpg", lead_chef: "B02", syllabus: ["Laminate chilled French butter with clean folds", "Cut, roll, and proof flaky croissants", "Bake golden and take home 6 butter croissants"] },
+      { code: "S06", name: "Homemade Chicken Ramen & Gyoza", duration_min: 90, price: 175000, category: "Cooking", image: "assets/dish-cooking.jpg", lead_chef: "B03", syllabus: ["Simmer rich tori paitan broth with garlic tare", "Pleat and pan-sear crispy-skirt chicken gyoza", "Assemble a complete ramen bowl with chashu and ajitama egg"] },
+      { code: "S07", name: "Japanese Curry Katsu & Bento Set", duration_min: 60, price: 140000, category: "Cooking", image: "assets/dish-cooking.jpg", lead_chef: "B03", syllabus: ["Simmer golden Japanese curry roux from scratch", "Fry crispy panko chicken katsu", "Assemble a complete bento set with sesame cabbage slaw"] },
+      { code: "S08", name: "Klepon Cake & Pandan Latte Workshop", duration_min: 45, price: 120000, category: "Dessert", image: "assets/dish-dessert-healthy.jpg", lead_chef: "B04", syllabus: ["Layer pandan sponge with melted gula aren coconut filling", "Coat with toasted grated coconut", "Make an iced espresso pandan latte with house syrup"] },
+      { code: "S09", name: "Vegan Oat Cookies & Energy Bowl", duration_min: 45, price: 115000, category: "Healthy", image: "assets/dish-dessert-healthy.jpg", lead_chef: "B05", syllabus: ["Bake chewy dairy-free dark chocolate rolled oat cookies", "Blend a thick dragonfruit berry smoothie bowl", "Top with house granola, chia seeds, and fresh berries"] },
+      { code: "S10", name: "Bestie / Couple Cake + Ramen Combo (S02 + S06)", duration_min: 90, price: 295000, category: "Package", image: "assets/dish-cooking.jpg", lead_chef: "B01", syllabus: ["Twin-station session combining S02 Shortcake and S06 Chicken Ramen", "Great for friends, couples, or weekend celebrations", "Includes dine-in ramen tasting plus a take-home shortcake box"] }
+    ];
+
+    const DEFAULT_CHEFS = [
+      { baker_id: "B01", name: "Chef Hafid", role: "Studio Founder", specialty: "Japanese Pastry & Cake", photo_url: "assets/chef-hafid.jpg", bio: "Focuses on light chiffon sponges, balanced Chantilly cream, and beginner-friendly cake decorating.", rating: 4.9 },
+      { baker_id: "B02", name: "Chef Amanda", role: "Head Baker", specialty: "Artisan Bread & Croissant", photo_url: "assets/chef-amanda.jpg", bio: "Teaches wild yeast fermentation, sourdough scoring, and flaky butter lamination for home ovens.", rating: 4.9 },
+      { baker_id: "B03", name: "Chef Fathur", role: "Savory Lead", specialty: "Savory Ramen & Bento", photo_url: "assets/chef-fathur.jpg", bio: "Specializes in rich Japanese broths, crispy panko katsu frying, and practical bento prep.", rating: 4.8 },
+      { baker_id: "B04", name: "Chef Andra", role: "Pastry & Beverage", specialty: "Indonesian Dessert & Coffee", photo_url: "assets/chef-andra.jpg", bio: "Combines pandan and palm sugar flavors with modern cafe dessert and espresso craft.", rating: 4.8 },
+      { baker_id: "B05", name: "Chef Anna", role: "Wellness Chef", specialty: "Healthy & Vegan Baking", photo_url: "assets/chef-anna.jpg", bio: "Helps students bake wholesome plant-based cookies and balanced energy bowls.", rating: 4.9 }
+    ];
+
+    /* ============================================================
+       DATE, TIME & FORMAT HELPERS
+       ============================================================ */
+    function getWibNow() {
+      const now = new Date();
+      return new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 7 * 3600000);
+    }
+    function formatDateYMD(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function addDays(d, n) { const c = new Date(d.getTime()); c.setDate(c.getDate() + n); return c; }
+    function getOpenReferenceDate() { const t = getWibNow(); return t.getDay() === 1 ? addDays(t, 1) : t; }
+    function timeToMinutes(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+    function minutesToTime(m) { return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; }
+    function slotsNeeded(dur) { return Math.max(1, Math.ceil(Number(dur) / 30)); }
+    function computeEndTime(start, dur) { return minutesToTime(timeToMinutes(start) + slotsNeeded(dur) * 30); }
+    function formatIDR(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+    function normalizeWA(raw) {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (d.startsWith("08")) d = "62" + d.slice(1);
+      else if (d.startsWith("8")) d = "62" + d;
+      return d;
+    }
+    function formatPrettyDate(ymd) {
+      if (!ymd) return "-";
+      const [y, m, d] = ymd.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function renderStars(r) {
+      const f = Math.round(Number(r || 5));
+      let h = '<span class="star-row">';
+      for (let i = 1; i <= 5; i++) h += `<i class="bi ${i <= f ? "bi-star-fill" : "bi-star"}"></i>`;
+      return h + "</span>";
+    }
+
+    /* ============================================================
+       OFFLINE DEMO STORE + LIVE API CLIENT
+       ============================================================ */
+    const DEMO_KEY = "temurasa_demo_db_v2";
+    function createSeedDB() {
+      const ref = formatDateYMD(getOpenReferenceDate());
+      const d1 = formatDateYMD(addDays(getOpenReferenceDate(), -1));
+      const d2 = formatDateYMD(addDays(getOpenReferenceDate(), -2));
+      const d4 = formatDateYMD(addDays(getOpenReferenceDate(), -4));
+      const d6 = formatDateYMD(addDays(getOpenReferenceDate(), -6));
+      const dp1 = formatDateYMD(addDays(getOpenReferenceDate(), 1));
+      return {
+        bookings: [
+          { booking_id: "BK-" + ref.replace(/-/g, "") + "-001", date: ref, start_time: "10:00", end_time: "11:00", barber_id: "B01", service_code: "S02", customer_name: "Nadia Putri", wa_number: "6281380002222", price: 165000, status: "Confirmed", notes: "Less sweet cream" },
+          { booking_id: "BK-" + ref.replace(/-/g, "") + "-002", date: ref, start_time: "11:00", end_time: "12:30", barber_id: "B02", service_code: "S05", customer_name: "Bima Santoso", wa_number: "6281277709999", price: 185000, status: "Pending", notes: "First time baking" },
+          { booking_id: "BK-" + ref.replace(/-/g, "") + "-003", date: ref, start_time: "13:00", end_time: "14:30", barber_id: "B03", service_code: "S06", customer_name: "Raka Pratama", wa_number: "6281290001111", price: 175000, status: "Confirmed", notes: "No peanuts" },
+          { booking_id: "BK-" + ref.replace(/-/g, "") + "-004", date: ref, start_time: "14:00", end_time: "15:00", barber_id: "B04", service_code: "S08", customer_name: "Sinta Dewi", wa_number: "6285670003333", price: 120000, status: "Pending", notes: "Oat milk" },
+          { booking_id: "BK-" + ref.replace(/-/g, "") + "-005", date: ref, start_time: "16:00", end_time: "17:00", barber_id: "B05", service_code: "S09", customer_name: "Alya Kusuma", wa_number: "6281911223344", price: 115000, status: "Done", notes: "" },
+          { booking_id: "BK-" + d1.replace(/-/g, "") + "-006", date: d1, start_time: "14:00", end_time: "15:30", barber_id: "B01", service_code: "S10", customer_name: "Raka Pratama", wa_number: "6281290001111", price: 295000, status: "Done", notes: "Anniversary" },
+          { booking_id: "BK-" + d2.replace(/-/g, "") + "-007", date: d2, start_time: "15:00", end_time: "16:00", barber_id: "B02", service_code: "S04", customer_name: "Nadia Putri", wa_number: "6281380002222", price: 145000, status: "Done", notes: "" },
+          { booking_id: "BK-" + d4.replace(/-/g, "") + "-008", date: d4, start_time: "13:00", end_time: "14:00", barber_id: "B01", service_code: "S03", customer_name: "Sinta Dewi", wa_number: "6285670003333", price: 150000, status: "Done", notes: "" },
+          { booking_id: "BK-" + d6.replace(/-/g, "") + "-009", date: d6, start_time: "17:00", end_time: "18:00", barber_id: "B03", service_code: "S07", customer_name: "Dimas Wijaya", wa_number: "6281255443322", price: 140000, status: "Done", notes: "" },
+          { booking_id: "BK-" + dp1.replace(/-/g, "") + "-010", date: dp1, start_time: "11:00", end_time: "11:30", barber_id: "B04", service_code: "S01", customer_name: "Clara Tan", wa_number: "6281199887766", price: 75000, status: "Cancelled", notes: "Rescheduling" }
+        ],
+        customers: {
+          "6281290001111": { wa_number: "6281290001111", name: "Raka Pratama", total_visits: 10, stamps: 10, joined_date: "2026-08-12" },
+          "6281380002222": { wa_number: "6281380002222", name: "Nadia Putri", total_visits: 7, stamps: 7, joined_date: "2026-09-04" },
+          "6285670003333": { wa_number: "6285670003333", name: "Sinta Dewi", total_visits: 3, stamps: 3, joined_date: "2026-10-18" },
+          "6281911223344": { wa_number: "6281911223344", name: "Alya Kusuma", total_visits: 2, stamps: 2, joined_date: "2026-11-02" },
+          "6281255443322": { wa_number: "6281255443322", name: "Dimas Wijaya", total_visits: 1, stamps: 1, joined_date: "2026-11-25" }
+        },
+        reviews: [
+          { review_id: "REV-001", booking_id: "BK-" + d1.replace(/-/g, "") + "-006", wa_number: "6281290001111", customer_name: "Raka Pratama", barber_id: "B01", service_code: "S10", rating: 5, comment: "Great weekend class in Depok. Chef Hafid explained every step clearly and the ramen tasted awesome.", date: d1 },
+          { review_id: "REV-002", booking_id: "BK-" + d2.replace(/-/g, "") + "-007", wa_number: "6281380002222", customer_name: "Nadia Putri", barber_id: "B02", service_code: "S04", rating: 5, comment: "Chef Amanda made sourdough scoring easy to follow. The Hokkaido milk buns stayed soft the next day.", date: d2 },
+          { review_id: "REV-003", booking_id: "BK-" + d6.replace(/-/g, "") + "-009", wa_number: "6281255443322", customer_name: "Dimas Wijaya", barber_id: "B03", service_code: "S07", rating: 5, comment: "Clean kitchen stations, fast prep, and Chef Fathur's curry katsu recipe is super practical.", date: d6 }
+        ]
+      };
+    }
+    function getDB() {
+      try { const r = localStorage.getItem(DEMO_KEY); if (r) return JSON.parse(r); } catch (_) { }
+      const s = createSeedDB(); localStorage.setItem(DEMO_KEY, JSON.stringify(s)); return s;
+    }
+    function saveDB(db) { localStorage.setItem(DEMO_KEY, JSON.stringify(db)); }
+
+    async function apiGet(action, params = {}) {
+      if (!IS_DEMO_MODE) {
+        const u = new URL(API_URL); u.searchParams.set("action", action);
+        Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== "") u.searchParams.set(k, v); });
+        const j = await (await fetch(u.toString())).json();
+        if (!j.ok) throw new Error(j.error || "Request failed");
+        return j.data;
+      }
+      return demoHandler(action, params);
+    }
+
+    async function apiPost(action, payload = {}) {
+      if (!IS_DEMO_MODE) {
+        const j = await (await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...payload }) })).json();
+        if (!j.ok) throw new Error(j.error || "Request failed");
+        return j.data;
+      }
+      return demoHandler(action, payload);
+    }
+
+    function demoHandler(action, p) {
+      const db = getDB();
+      if (action === "getServices") return DEFAULT_SERVICES;
+      if (action === "getBarbers") {
+        return DEFAULT_CHEFS.map(c => {
+          const revs = db.reviews.filter(r => r.barber_id === c.baker_id);
+          const avg = revs.length ? Number((revs.reduce((s, r) => s + r.rating, 0) / revs.length).toFixed(1)) : c.rating;
+          return { ...c, rating: avg };
+        });
+      }
+      if (action === "getSlots") {
+        const needed = slotsNeeded(p.duration_min || 30);
+        const dayB = db.bookings.filter(b => b.date === p.date && b.status !== "Cancelled");
+        const busy = (cid, idx) => {
+          const s = timeToMinutes(TIME_SLOTS_ALL[idx]), e = s + 30;
+          return dayB.some(b => b.barber_id === cid && s < timeToMinutes(b.end_time) && e > timeToMinutes(b.start_time));
+        };
+        const ids = (!p.barber_id || p.barber_id === "ANY") ? DEFAULT_CHEFS.map(c => c.baker_id) : [p.barber_id];
+        return {
+          slots: TIME_SLOTS_ALL.map((time, idx) => {
+            const fits = idx + needed <= TIME_SLOTS_ALL.length;
+            let avail = false;
+            if (fits) avail = ids.some(cid => { for (let k = 0; k < needed; k++) if (busy(cid, idx + k)) return false; return true; });
+            return { time, available: avail, fitsBeforeClose: fits };
+          })
+        };
+      }
+      if (action === "createBooking") {
+        const svc = DEFAULT_SERVICES.find(s => s.code === p.service_code);
+        if (!svc) throw new Error("Workshop not found.");
+        const [yy, mm, dd] = p.date.split("-").map(Number);
+        if (new Date(yy, mm - 1, dd).getDay() === 1) throw new Error("Studio is closed every Monday.");
+        const wa = normalizeWA(p.wa_number);
+        if (wa.length < 10) throw new Error("Enter a valid WhatsApp number.");
+        const needed = slotsNeeded(svc.duration_min);
+        const idx = TIME_SLOTS_ALL.indexOf(p.start_time);
+        if (idx < 0 || idx + needed > TIME_SLOTS_ALL.length) throw new Error("Selected time exceeds 21:00 WIB.");
+        const end = computeEndTime(p.start_time, svc.duration_min);
+        const dayB = db.bookings.filter(b => b.date === p.date && b.status !== "Cancelled");
+        const free = cid => !dayB.some(b => b.barber_id === cid && timeToMinutes(p.start_time) < timeToMinutes(b.end_time) && timeToMinutes(end) > timeToMinutes(b.start_time));
+        let chefId = p.barber_id;
+        if (!chefId || chefId === "ANY") {
+          const cands = DEFAULT_CHEFS.map(c => c.baker_id).filter(free).sort((a, b) => (a === svc.lead_chef ? -1 : 0) - (b === svc.lead_chef ? -1 : 0));
+          if (!cands.length) throw new Error("No chef available for those consecutive slots.");
+          chefId = cands[0];
+        } else if (!free(chefId)) throw new Error("Selected chef is already booked.");
+        const nb = {
+          booking_id: `BK-${p.date.replace(/-/g, "")}-${String(db.bookings.length + 1).padStart(3, "0")}`,
+          date: p.date, start_time: p.start_time, end_time: end, barber_id: chefId, service_code: p.service_code,
+          customer_name: p.customer_name.trim(), wa_number: wa, price: svc.price, status: "Pending", notes: (p.notes || "").trim()
+        };
+        db.bookings.unshift(nb);
+        if (!db.customers[wa]) db.customers[wa] = { wa_number: wa, name: nb.customer_name, total_visits: 0, stamps: 0, joined_date: formatDateYMD(getWibNow()) };
+        saveDB(db);
+        return nb;
+      }
+      if (action === "getLoyalty") {
+        const wa = normalizeWA(p.wa_number);
+        const bookings = db.bookings.filter(b => b.wa_number === wa).map(b => ({ ...b, reviewed: db.reviews.some(r => r.booking_id === b.booking_id), review: db.reviews.find(r => r.booking_id === b.booking_id) || null }));
+        const customer = db.customers[wa] || (bookings.length ? { wa_number: wa, name: bookings[0].customer_name, total_visits: bookings.filter(b => b.status === "Done").length, stamps: bookings.filter(b => b.status === "Done").length } : null);
+        return { customer, bookings };
+      }
+      if (action === "createReview") {
+        const wa = normalizeWA(p.wa_number);
+        const b = db.bookings.find(x => x.booking_id === p.booking_id && x.wa_number === wa);
+        if (!b || b.status !== "Done") throw new Error("Reviews are only allowed for Done bookings.");
+        if (db.reviews.some(r => r.booking_id === p.booking_id)) throw new Error("Already reviewed.");
+        const rev = { review_id: "REV-" + String(db.reviews.length + 1).padStart(3, "0"), booking_id: p.booking_id, wa_number: wa, customer_name: b.customer_name, barber_id: p.barber_id || b.barber_id, service_code: b.service_code, rating: Number(p.rating), comment: String(p.comment || "").slice(0, 200), date: formatDateYMD(getWibNow()) };
+        db.reviews.unshift(rev); saveDB(db); return rev;
+      }
+      if (action === "adminLogin") { if (String(p.pin) !== "1234") throw new Error("Invalid PIN (demo: 1234)."); return { authenticated: true }; }
+      if (action === "getAdminBookings") return { bookings: db.bookings };
+      if (action === "updateStatus") {
+        const b = db.bookings.find(x => x.booking_id === p.booking_id);
+        if (!b) throw new Error("Booking not found.");
+        const prev = b.status;
+        b.status = p.status;
+        const doneCount = db.bookings.filter(x => x.wa_number === b.wa_number && x.status === "Done").length;
+        const stamps = Math.min(10, doneCount);
+        if (!db.customers[b.wa_number]) {
+          db.customers[b.wa_number] = { wa_number: b.wa_number, name: b.customer_name, total_visits: 0, stamps: 0 };
+        }
+        db.customers[b.wa_number].total_visits = doneCount;
+        db.customers[b.wa_number].stamps = stamps;
+        const stampAdded = prev !== "Done" && p.status === "Done";
+        const stampRemoved = prev === "Done" && p.status !== "Done";
+        const reward = stampAdded && stamps === 10;
+        saveDB(db);
+        return { booking: b, stampAdded, stampRemoved, reward, stamps };
+      }
+      if (action === "getReport") {
+        const m = p.month || formatDateYMD(getWibNow()).slice(0, 7);
+        const mb = db.bookings.filter(b => b.date.startsWith(m));
+        const done = mb.filter(b => b.status === "Done");
+        const canc = mb.filter(b => b.status === "Cancelled");
+        const daily = {}; done.forEach(b => daily[b.date] = (daily[b.date] || 0) + Number(b.price || 0));
+        const cm = {}; done.forEach(b => { if (!cm[b.service_code]) cm[b.service_code] = { code: b.service_code, count: 0, revenue: 0 }; cm[b.service_code].count++; cm[b.service_code].revenue += Number(b.price || 0); });
+        return {
+          month: m,
+          revenue: done.reduce((s, b) => s + Number(b.price || 0), 0),
+          completedCount: done.length,
+          cancellationRate: mb.length ? Number(((canc.length / mb.length) * 100).toFixed(1)) : 0,
+          activeMembers: new Set(mb.map(b => b.wa_number)).size,
+          dailyTrend: Object.keys(daily).sort().map(d => ({ date: d, revenue: daily[d] })),
+          topClasses: Object.values(cm).sort((a, b) => b.count - a.count).slice(0, 5).map(x => ({ ...x, name: (DEFAULT_SERVICES.find(s => s.code === x.code) || {}).name || x.code })),
+          chefPerformance: DEFAULT_CHEFS.map(c => {
+            const cd = done.filter(b => b.barber_id === c.baker_id);
+            const cr = db.reviews.filter(r => r.barber_id === c.baker_id);
+            return { ...c, completed: cd.length, revenue: cd.reduce((s, b) => s + Number(b.price || 0), 0), rating: cr.length ? Number((cr.reduce((s, r) => s + r.rating, 0) / cr.length).toFixed(1)) : c.rating };
+          })
+        };
+      }
+      throw new Error("Unknown action");
+    }
+
+    /* ============================================================
+       STATE & NAVIGATION
+       ============================================================ */
+    const state = {
+      tab: "classes",
+      services: DEFAULT_SERVICES,
+      chefs: DEFAULT_CHEFS,
+      reviews: [],
+      category: "All",
+      wizard: { step: 1, serviceCode: null, barberId: "ANY", date: formatDateYMD(getOpenReferenceDate()), startTime: null, slotsData: [], customerName: "", waNumber: "", notes: "", created: null },
+      loyaltyWa: "",
+      reviewTarget: null,
+      reviewRating: 5,
+      adminAuthed: Boolean(sessionStorage.getItem("temurasa_admin_pin")),
+      adminSub: "schedule",
+      adminFilter: "All",
+      adminBookings: []
+    };
+
+    function toast(msg, type = "info") {
+      const s = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = `toast-msg ${type}`;
+      el.innerHTML = `<i class="bi ${type === "success" ? "bi-check-circle-fill" : type === "error" ? "bi-exclamation-circle-fill" : "bi-info-circle-fill"}"></i><span>${esc(msg)}</span>`;
+      s.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 200); }, 3200);
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
+      if (tab === "book") renderWizard();
+      if (tab === "chefs") renderChefs();
+      if (tab === "admin") renderAdmin();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       TAB 1: CLASSES
+       ============================================================ */
+    const CATEGORIES = ["All", "Pastry", "Bread", "Cooking", "Dessert", "Healthy", "Package"];
+
+    function renderCategoryStrip() {
+      document.getElementById("categoryStrip").innerHTML = CATEGORIES.map(c => `
+        <button class="cat-btn ${state.category === c ? "active" : ""}" onclick="state.category='${c}';renderCategoryStrip();renderCatalog();">${c}</button>
+      `).join("");
+    }
+
+    function clearCatalogSearch() { document.getElementById("catalogSearch").value = ""; renderCatalog(); }
+
+    function renderCatalog() {
+      const q = (document.getElementById("catalogSearch").value || "").trim().toLowerCase();
+      document.getElementById("clearSearchBtn").style.display = q ? "grid" : "none";
+      const list = state.services.filter(s => (state.category === "All" || s.category === state.category) && (!q || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)));
+      document.getElementById("catalogCountLabel").textContent = `${list.length} class${list.length === 1 ? "" : "es"}`;
+
+      const grid = document.getElementById("workshopGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No workshops match "${esc(q)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(s => `
+        <article class="ws-tile">
+          <div class="ws-img-wrap" onclick="openDrawer('${s.code}')">
+            <img src="${s.image}" alt="${esc(s.name)}" loading="lazy" />
+            <span class="ws-code">${s.code}</span>
+          </div>
+          <div class="ws-body">
+            <div class="ws-meta tabular">
+              <span>${s.category}</span>
+              <span><i class="bi bi-clock"></i> ${s.duration_min} min (${slotsNeeded(s.duration_min)} slot${slotsNeeded(s.duration_min) > 1 ? "s" : ""})</span>
+            </div>
+            <h3 class="ws-name" onclick="openDrawer('${s.code}')">${esc(s.name)}</h3>
+            <div class="ws-footer">
+              <span class="ws-price tabular">${formatIDR(s.price)}</span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="openDrawer('${s.code}')">Details</button>
+                <button class="btn btn-primary btn-sm" onclick="bookSpecific('${s.code}')">Book Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDrawer(code) {
+      const s = state.services.find(x => x.code === code);
+      if (!s) return;
+      const chef = state.chefs.find(c => c.baker_id === s.lead_chef) || state.chefs[0];
+      document.getElementById("drawerCode").textContent = `${s.code} | ${s.category}`;
+      document.getElementById("drawerTitle").textContent = s.name;
+      document.getElementById("drawerPrice").textContent = formatIDR(s.price);
+      document.getElementById("drawerBody").innerHTML = `
+        <img src="${s.image}" alt="${esc(s.name)}" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:10px; margin-bottom:16px;" />
+        <div style="display:flex; gap:16px; font-size:0.86rem; color:var(--text-body); margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+          <span><i class="bi bi-clock"></i> ${s.duration_min} minutes</span>
+          <span><i class="bi bi-layers"></i> ${slotsNeeded(s.duration_min)} consecutive 30m slot${slotsNeeded(s.duration_min) > 1 ? "s" : ""}</span>
+        </div>
+        <strong style="display:block; margin-bottom:8px;">What You Will Make</strong>
+        <ul style="padding-left:18px; color:var(--text-body); font-size:0.9rem; display:flex; flex-direction:column; gap:7px; margin-bottom:20px;">
+          ${(s.syllabus || []).map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+        <div style="display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--border);">
+          <img src="${chef.photo_url}" alt="${esc(chef.name)}" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" />
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Lead Instructor</div>
+            <div style="font-weight:700; font-size:0.92rem;">${esc(chef.name)}</div>
+            <div style="font-size:0.8rem; color:var(--text-body);">${esc(chef.specialty)}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("drawerBookBtn").onclick = () => { closeDrawer(); bookSpecific(s.code); };
+      document.getElementById("syllabusDrawer").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() { document.getElementById("syllabusDrawer").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function renderReviews() {
+      const el = document.getElementById("reviewsList");
+      if (!state.reviews.length) { el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No reviews yet.</div>`; return; }
+      el.innerHTML = state.reviews.slice(0, 6).map(r => {
+        const chef = state.chefs.find(c => c.baker_id === r.barber_id);
+        return `
+          <div class="review-entry">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              ${renderStars(r.rating)}
+              <span style="font-size:0.75rem; color:var(--sage); font-weight:600;"><i class="bi bi-patch-check-fill"></i> Verified</span>
+            </div>
+            <p class="review-quote">"${esc(r.comment)}"</p>
+            <div class="review-who"><strong>${esc(r.customer_name)}</strong> | ${r.service_code} with ${chef ? esc(chef.name) : r.barber_id} | ${formatPrettyDate(r.date)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       TAB 2: BOOKING WIZARD
+       ============================================================ */
+    function startFreshBooking() { resetWizard(); switchTab("book"); }
+    function bookSpecific(code) { resetWizard(); state.wizard.serviceCode = code; state.wizard.step = 2; switchTab("book"); }
+    function bookWithChef(cid, date, time) {
+      resetWizard(); state.wizard.barberId = cid; state.wizard.date = date; state.wizard.startTime = time || null;
+      switchTab("book"); toast("Chef selected. Choose your workshop to continue.");
+    }
+    function resetWizard() {
+      state.wizard = { step: 1, serviceCode: null, barberId: "ANY", date: formatDateYMD(getOpenReferenceDate()), startTime: null, slotsData: [], customerName: "", waNumber: "", notes: "", created: null };
+      if (state.tab === "book") renderWizard();
+    }
+    function goStep(n) {
+      if (state.wizard.created) return;
+      if (n > 1 && !state.wizard.serviceCode) return toast("Select a workshop first.", "error");
+      if (n > 4 && !state.wizard.startTime) return toast("Pick a free time slot first.", "error");
+      state.wizard.step = n; renderWizard();
+      if (n === 4) loadSlots();
+    }
+
+    function renderWizard() {
+      const steps = ["Workshop", "Instructor", "Date", "Time Slot", "Details"];
+      document.getElementById("wizardStepsBar").innerHTML = steps.map((lbl, i) => {
+        const n = i + 1;
+        const active = state.wizard.step === n && !state.wizard.created;
+        const done = state.wizard.step > n || Boolean(state.wizard.created);
+        return `
+          <button type="button" class="step-chip ${active ? "active" : ""} ${done ? "done" : ""}" onclick="if(${done}) goStep(${n})">
+            <span class="step-num">${done ? '<i class="bi bi-check-lg"></i>' : n}</span>
+            <span>${lbl}</span>
+          </button>
+        `;
+      }).join("");
+
+      renderSummary();
+      const m = document.getElementById("wizardMain");
+      if (state.wizard.created) return renderSuccess(m);
+      if (state.wizard.step === 1) renderWStep1(m);
+      else if (state.wizard.step === 2) renderWStep2(m);
+      else if (state.wizard.step === 3) renderWStep3(m);
+      else if (state.wizard.step === 4) renderWStep4(m);
+      else renderWStep5(m);
+    }
+
+    function renderSummary() {
+      const s = state.services.find(x => x.code === state.wizard.serviceCode);
+      const c = state.wizard.barberId === "ANY" ? { name: "Anyone Available" } : state.chefs.find(x => x.baker_id === state.wizard.barberId);
+      const timeStr = (s && state.wizard.startTime) ? `${state.wizard.startTime} - ${computeEndTime(state.wizard.startTime, s.duration_min)} WIB` : "Not selected";
+      document.getElementById("wizardSummary").innerHTML = `
+        <strong style="font-size:1rem; display:block; margin-bottom:10px;">Booking Summary</strong>
+        <div class="summary-row"><span class="summary-k">Workshop</span><span class="summary-v">${s ? `${s.code} | ${esc(s.name)}` : "Choose in Step 1"}</span></div>
+        <div class="summary-row"><span class="summary-k">Duration</span><span class="summary-v tabular">${s ? `${s.duration_min} min (${slotsNeeded(s.duration_min)} slots)` : "-"}</span></div>
+        <div class="summary-row"><span class="summary-k">Instructor</span><span class="summary-v">${c ? esc(c.name) : "Anyone Available"}</span></div>
+        <div class="summary-row"><span class="summary-k">Date</span><span class="summary-v">${formatPrettyDate(state.wizard.date)}</span></div>
+        <div class="summary-row"><span class="summary-k">Time</span><span class="summary-v tabular">${timeStr}</span></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="summary-price tabular">${s ? formatIDR(s.price) : "Rp 0"}</span>
+        </div>
+      `;
+    }
+
+    function renderWStep1(m) {
+      m.innerHTML = `
+        <h3 style="font-size:1.15rem; font-weight:700;">1. Select Workshop</h3>
+        <div class="radio-list">
+          ${state.services.map(s => `
+            <button type="button" class="radio-item ${state.wizard.serviceCode === s.code ? "selected" : ""}" onclick="state.wizard.serviceCode='${s.code}';state.wizard.startTime=null;renderWizard();">
+              <img src="${s.image}" alt="${esc(s.name)}" class="item-thumb" />
+              <div class="item-info">
+                <div class="item-title">${s.code} | ${esc(s.name)}</div>
+                <div class="item-sub tabular">${s.duration_min} min | ${slotsNeeded(s.duration_min)} consecutive 30m slot${slotsNeeded(s.duration_min) > 1 ? "s" : ""}</div>
+              </div>
+              <span class="item-right tabular">${formatIDR(s.price)}</span>
+              <span class="radio-dot"></span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="step-nav-row">
+          <span style="font-size:0.84rem; color:var(--text-muted);">Step 1 of 5</span>
+          <button class="btn btn-primary" ${state.wizard.serviceCode ? "" : "disabled"} onclick="goStep(2)">Next: Instructor <i class="bi bi-arrow-right"></i></button>
+        </div>
+      `;
+    }
+
+    function renderWStep2(m) {
+      m.innerHTML = `
+        <h3 style="font-size:1.15rem; font-weight:700;">2. Select Instructor</h3>
+        <div class="radio-list">
+          <button type="button" class="radio-item ${state.wizard.barberId === "ANY" ? "selected" : ""}" onclick="state.wizard.barberId='ANY';state.wizard.startTime=null;renderWizard();">
+            <div class="item-icon"><i class="bi bi-person-check"></i></div>
+            <div class="item-info">
+              <div class="item-title">Anyone Available</div>
+              <div class="item-sub">Assigns the best available resident chef for your class</div>
+            </div>
+            <span class="radio-dot"></span>
+          </button>
+          ${state.chefs.map(c => `
+            <button type="button" class="radio-item ${state.wizard.barberId === c.baker_id ? "selected" : ""}" onclick="state.wizard.barberId='${c.baker_id}';state.wizard.startTime=null;renderWizard();">
+              <img src="${c.photo_url}" alt="${esc(c.name)}" class="item-avatar" />
+              <div class="item-info">
+                <div class="item-title">${esc(c.name)}</div>
+                <div class="item-sub">${esc(c.specialty)} | ${renderStars(c.rating)} <strong class="tabular">${c.rating}</strong></div>
+              </div>
+              <span class="radio-dot"></span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="step-nav-row">
+          <button class="btn btn-outline" onclick="goStep(1)"><i class="bi bi-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" onclick="goStep(3)">Next: Date <i class="bi bi-arrow-right"></i></button>
+        </div>
+      `;
+    }
+
+    function renderWStep3(m) {
+      const today = getWibNow();
+      const days = Array.from({ length: 14 }, (_, i) => {
+        const dt = addDays(today, i);
+        return { ymd: formatDateYMD(dt), mon: dt.getDay() === 1, wk: dt.toLocaleDateString("en-US", { weekday: "short" }), d: dt.getDate(), mo: dt.toLocaleDateString("en-US", { month: "short" }) };
+      });
+      m.innerHTML = `
+        <h3 style="font-size:1.15rem; font-weight:700;">3. Pick a Date</h3>
+        <p style="font-size:0.86rem; color:var(--text-body); margin-top:4px;">Open Tuesday to Sunday (10:00 to 21:00 WIB). Mondays are closed.</p>
+        <div class="date-strip tabular">
+          ${days.map(x => `
+            <button type="button" class="date-btn ${x.mon ? "closed" : ""} ${state.wizard.date === x.ymd ? "selected" : ""}" ${x.mon ? "disabled" : ""} onclick="state.wizard.date='${x.ymd}';state.wizard.startTime=null;renderWizard();">
+              <span style="font-size:0.74rem; font-weight:600;">${x.wk}</span>
+              <span class="date-num">${x.d}</span>
+              <span style="font-size:0.74rem; opacity:0.85;">${x.mo}</span>
+              ${x.mon ? '<span style="font-size:0.65rem; font-weight:700; color:var(--st-cancelled-fg);">Closed</span>' : ""}
+            </button>
+          `).join("")}
+        </div>
+        <div class="step-nav-row">
+          <button class="btn btn-outline" onclick="goStep(2)"><i class="bi bi-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" onclick="goStep(4)">Next: Free Slots <i class="bi bi-arrow-right"></i></button>
+        </div>
+      `;
+    }
+
+    function renderWStep4(m) {
+      const s = state.services.find(x => x.code === state.wizard.serviceCode);
+      const need = slotsNeeded(s.duration_min);
+      const selIdx = state.wizard.startTime ? TIME_SLOTS_ALL.indexOf(state.wizard.startTime) : -1;
+      const html = state.wizard.slotsData.length ? state.wizard.slotsData.map((sl, i) => {
+        const isS = i === selIdx;
+        const isSpan = selIdx >= 0 && i > selIdx && i < selIdx + need;
+        let note = sl.available ? "Open" : "Booked";
+        if (!sl.fitsBeforeClose) note = "Past 21:00";
+        if (isS) note = "Start";
+        if (isSpan) note = "Blocked";
+        return `
+          <button type="button" class="slot-btn ${isS ? "selected-start" : ""} ${isSpan ? "selected-span" : ""}" data-idx="${i}" ${sl.available ? "" : "disabled"}
+            onmouseenter="previewSpan(${i}, ${need})" onmouseleave="clearSpan()"
+            onclick="state.wizard.startTime='${sl.time}';renderWizard();">
+            <span>${sl.time}</span>
+            <span class="slot-note">${note}</span>
+          </button>
+        `;
+      }).join("") : `<div class="empty-state" style="grid-column:1/-1;">Checking free slots...</div>`;
+
+      m.innerHTML = `
+        <h3 style="font-size:1.15rem; font-weight:700;">4. Pick a 30-Minute Start Slot</h3>
+        <p style="font-size:0.86rem; color:var(--text-body); margin-top:4px;">Hover a slot to preview the <strong>${need} consecutive slot${need > 1 ? "s" : ""}</strong> reserved for ${esc(s.name)}.</p>
+        <div class="slot-grid tabular">${html}</div>
+        <div class="step-nav-row">
+          <button class="btn btn-outline" onclick="goStep(3)"><i class="bi bi-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" ${state.wizard.startTime ? "" : "disabled"} onclick="goStep(5)">Next: Details <i class="bi bi-arrow-right"></i></button>
+        </div>
+      `;
+    }
+
+    function previewSpan(start, need) {
+      clearSpan();
+      for (let k = 0; k < need; k++) {
+        const el = document.querySelector(`[data-idx="${start + k}"]`);
+        if (el && !el.classList.contains("selected-start")) el.classList.add("hover-span");
+      }
+    }
+    function clearSpan() { document.querySelectorAll(".slot-btn.hover-span").forEach(e => e.classList.remove("hover-span")); }
+
+    async function loadSlots() {
+      const s = state.services.find(x => x.code === state.wizard.serviceCode);
+      if (!s) return;
+      try {
+        const res = await apiGet("getSlots", { date: state.wizard.date, barber_id: state.wizard.barberId, duration_min: s.duration_min });
+        state.wizard.slotsData = res.slots || [];
+        if (state.wizard.step === 4) renderWStep4(document.getElementById("wizardMain"));
+      } catch (e) { toast(e.message, "error"); }
+    }
+
+    function renderWStep5(m) {
+      const wa = normalizeWA(state.wizard.waNumber);
+      m.innerHTML = `
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:14px;">5. Customer Details</h3>
+        <div class="field">
+          <label for="fName">Full Name *</label>
+          <input id="fName" class="input" placeholder="e.g. Nadia Putri" value="${esc(state.wizard.customerName)}" oninput="state.wizard.customerName=this.value" />
+        </div>
+        <div class="field">
+          <label for="fWa">WhatsApp Number *</label>
+          <input id="fWa" type="tel" class="input" placeholder="e.g. 081234567890" value="${esc(state.wizard.waNumber)}" oninput="liveWa(this.value)" />
+          <span id="waHint" style="font-size:0.8rem; color:${wa.length >= 10 ? "var(--sage)" : "var(--text-muted)"}; font-weight:${wa.length >= 10 ? "600" : "400"};">
+            <i class="bi bi-whatsapp"></i> ${wa ? `Normalized: ${wa}` : "Auto-normalized from 08 to 628"}
+          </span>
+        </div>
+        <div class="field">
+          <label for="fNotes">Dietary / Allergy Notes (Optional)</label>
+          <textarea id="fNotes" class="input" placeholder="e.g. Nut allergy, less sweet, oat milk..." oninput="state.wizard.notes=this.value">${esc(state.wizard.notes)}</textarea>
+        </div>
+        <div class="step-nav-row">
+          <button class="btn btn-outline" onclick="goStep(4)"><i class="bi bi-arrow-left"></i> Back</button>
+          <button id="submitBookBtn" class="btn btn-primary" onclick="submitBooking()"><i class="bi bi-check2-circle"></i> Confirm Booking</button>
+        </div>
+      `;
+    }
+
+    function liveWa(v) {
+      state.wizard.waNumber = v;
+      const n = normalizeWA(v);
+      const h = document.getElementById("waHint");
+      if (!h) return;
+      h.style.color = n.length >= 10 ? "var(--sage)" : "var(--text-muted)";
+      h.style.fontWeight = n.length >= 10 ? "600" : "400";
+      h.innerHTML = `<i class="bi bi-whatsapp"></i> ${n ? `Normalized: ${n}` : "Auto-normalized from 08 to 628"}`;
+    }
+
+    async function submitBooking() {
+      const name = state.wizard.customerName.trim();
+      const wa = normalizeWA(state.wizard.waNumber);
+      if (!name) return toast("Please enter your full name.", "error");
+      if (wa.length < 10) return toast("Please enter a valid WhatsApp number.", "error");
+      const btn = document.getElementById("submitBookBtn");
+      btn.disabled = true;
+      try {
+        const b = await apiPost("createBooking", { date: state.wizard.date, start_time: state.wizard.startTime, barber_id: state.wizard.barberId, service_code: state.wizard.serviceCode, customer_name: name, wa_number: wa, notes: state.wizard.notes });
+        state.wizard.created = b;
+        toast("Booking saved: " + b.booking_id, "success");
+        renderWizard();
+      } catch (e) { toast(e.message, "error"); btn.disabled = false; }
+    }
+
+    function copyBookingId(id) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(() => toast("Booking ID copied: " + id, "success"));
+      } else {
+        toast("Booking ID: " + id, "info");
+      }
+    }
+
+    function renderSuccess(m) {
+      const b = state.wizard.created;
+      const s = state.services.find(x => x.code === b.service_code);
+      const c = state.chefs.find(x => x.baker_id === b.barber_id);
+      const txt = encodeURIComponent(`Halo Temu Rasa Studio! Konfirmasi booking:\nBooking ID: ${b.booking_id}\nNama: ${b.customer_name}\nKelas: ${b.service_code} - ${s ? s.name : ""}\nChef: ${c ? c.name : b.barber_id}\nJadwal: ${b.date} | ${b.start_time} - ${b.end_time} WIB\nTotal: ${formatIDR(b.price)}\nCatatan: ${b.notes || "-"}`);
+      m.innerHTML = `
+        <div class="confirm-pass">
+          <div class="confirm-top">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="confirm-check"><i class="bi bi-check-lg"></i></div>
+              <div>
+                <div style="font-weight:700; font-size:1.05rem; color:var(--text-main);">Station Reserved</div>
+                <div style="font-size:0.82rem; color:var(--text-body);">Status: Pending confirmation at Margonda desk</div>
+              </div>
+            </div>
+            <button type="button" class="confirm-code-btn tabular" onclick="copyBookingId('${esc(b.booking_id)}')" title="Copy Booking ID">
+              <span>${esc(b.booking_id)}</span>
+              <i class="bi bi-copy"></i>
+            </button>
+          </div>
+
+          <div class="confirm-body">
+            <div class="confirm-details">
+              <div>
+                <div class="confirm-dl-label">Workshop</div>
+                <div class="confirm-dl-val">${b.service_code} | ${s ? esc(s.name) : ""}</div>
+              </div>
+              <div>
+                <div class="confirm-dl-label">Instructor</div>
+                <div class="confirm-dl-val" style="display:flex; align-items:center; gap:8px;">
+                  ${c ? `<img src="${c.photo_url}" alt="${esc(c.name)}" style="width:24px; height:24px; border-radius:50%; object-fit:cover;" />` : ""}
+                  <span>${c ? esc(c.name) : b.barber_id}</span>
+                </div>
+              </div>
+              <div>
+                <div class="confirm-dl-label">Date &amp; Time</div>
+                <div class="confirm-dl-val tabular">${formatPrettyDate(b.date)} | ${b.start_time} - ${b.end_time} WIB</div>
+              </div>
+              <div>
+                <div class="confirm-dl-label">Student &amp; Studio</div>
+                <div class="confirm-dl-val">${esc(b.customer_name)} | Jl. Margonda Raya, Depok</div>
+              </div>
+            </div>
+
+            <div class="confirm-steps">
+              <div><i class="bi bi-1-circle" style="color:var(--sage); margin-right:6px;"></i>Tap the WhatsApp button below so our host can lock and confirm your station.</div>
+              <div><i class="bi bi-2-circle" style="color:var(--sage); margin-right:6px;"></i>Arrive 10 minutes before start time. Payment (${formatIDR(b.price)}) is settled at the studio.</div>
+            </div>
+
+            <div class="confirm-actions">
+              <a href="https://wa.me/${ADMIN_WA}?text=${txt}" target="_blank" rel="noopener" class="btn btn-wa">
+                <i class="bi bi-whatsapp"></i> Send Confirmation on WhatsApp
+              </a>
+              <div class="confirm-links">
+                <button type="button" onclick="quickFillLoyalty('${b.wa_number}'); switchTab('loyalty');">View Loyalty Card</button>
+                <button type="button" onclick="resetWizard()">Book Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       TAB 3: CHEFS
+       ============================================================ */
+    async function renderChefs() {
+      const ref = formatDateYMD(getOpenReferenceDate());
+      document.getElementById("chefsSubtitle").textContent = getWibNow().getDay() === 1
+        ? `Closed today (Monday sanitization). Showing open slots for ${formatPrettyDate(ref)}.`
+        : `Open time slots for today (${formatPrettyDate(ref)}). Click any time to book.`;
+      const list = document.getElementById("chefsList");
+      list.innerHTML = `<div class="empty-state">Loading schedules...</div>`;
+      const res = await Promise.all(state.chefs.map(c => apiGet("getSlots", { date: ref, barber_id: c.baker_id, duration_min: 30 })));
+      list.innerHTML = state.chefs.map((c, i) => {
+        const open = (res[i].slots || []).filter(s => s.available);
+        return `
+          <article class="chef-row">
+            <div class="chef-head">
+              <img src="${c.photo_url}" alt="${esc(c.name)}" class="chef-photo" />
+              <div>
+                <div style="font-size:0.76rem; font-weight:700; color:var(--sage);">${esc(c.role)}</div>
+                <strong style="font-size:1.1rem; display:block;">${esc(c.name)}</strong>
+                <div style="font-size:0.84rem; color:var(--text-body);">${esc(c.specialty)}</div>
+                <div style="margin-top:4px; font-size:0.84rem;">${renderStars(c.rating)} <strong class="tabular">${c.rating}</strong></div>
+              </div>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-body);">${esc(c.bio)}</p>
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Available Today (${open.length})</div>
+              <div class="slot-chips tabular">
+                ${open.slice(0, 9).map(s => `<button type="button" class="slot-chip" onclick="bookWithChef('${c.baker_id}','${ref}','${s.time}')">${s.time}</button>`).join("") || `<span style="font-size:0.84rem; color:var(--text-muted);">Fully booked</span>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       TAB 4: LOYALTY & REVIEW
+       ============================================================ */
+    function quickFillLoyalty(wa) { document.getElementById("loyaltyWaInput").value = wa; lookupLoyalty(); }
+
+    async function lookupLoyalty() {
+      const wa = normalizeWA(document.getElementById("loyaltyWaInput").value);
+      if (wa.length < 10) return toast("Enter a valid WhatsApp number.", "error");
+      state.loyaltyWa = wa;
+      const out = document.getElementById("loyaltyResult");
+      out.innerHTML = `<div class="empty-state">Looking up ${wa}...</div>`;
+      try {
+        const d = await apiGet("getLoyalty", { wa_number: wa });
+        renderLoyalty(d, wa);
+      } catch (e) { out.innerHTML = `<div class="empty-state">${esc(e.message)}</div>`; }
+    }
+
+    function renderLoyalty(d, wa) {
+      const out = document.getElementById("loyaltyResult");
+      const { customer, bookings } = d;
+      if (!customer && (!bookings || !bookings.length)) {
+        out.innerHTML = `<div class="empty-state"><p style="margin-bottom:14px;">No record yet for ${wa}.</p><button class="btn btn-primary" onclick="startFreshBooking()">Book First Class</button></div>`;
+        return;
+      }
+      const stamps = Math.min(10, Number(customer ? customer.stamps : 0));
+      let circles = "";
+      for (let i = 1; i <= 10; i++) circles += `<div class="stamp-circle ${i <= stamps ? "filled" : ""}">${i <= stamps ? '<i class="bi bi-patch-check-fill"></i>' : i}</div>`;
+
+      out.innerHTML = `
+        <div class="loyalty-grid">
+          <div class="stamp-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <div style="font-size:0.75rem; opacity:0.85;">Temu Rasa Member</div>
+                <strong style="font-size:1.3rem; display:block;">${esc(customer ? customer.name : "Member")}</strong>
+                <div class="tabular" style="font-size:0.84rem; opacity:0.9;"><i class="bi bi-whatsapp"></i> ${wa}</div>
+              </div>
+              <div class="tabular" style="text-align:right;">
+                <strong style="font-size:1.6rem; line-height:1;">${stamps} / 10</strong>
+                <div style="font-size:0.75rem; opacity:0.85;">Done Stamps</div>
+              </div>
+            </div>
+            <div class="stamps-10 tabular">${circles}</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${stamps * 10}%;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; opacity:0.92;">
+              <span>${stamps >= 10 ? "Free S01 Reward Unlocked" : `${10 - stamps} more Done class${10 - stamps === 1 ? "" : "es"} to free S01`}</span>
+              <span class="tabular">Visits: ${customer ? customer.total_visits : 0}</span>
+            </div>
+            ${stamps >= 10 ? `
+              <div class="reward-box">
+                <div>
+                  <strong style="font-size:0.9rem;"><i class="bi bi-gift-fill" style="color:var(--accent);"></i> Free S01 Express Cupcake Decorating Unlocked!</strong>
+                  <div style="font-size:0.78rem; color:#574D46;">Show this card at the Margonda counter.</div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="bookSpecific('S01')">Claim Free S01</button>
+              </div>
+            ` : ""}
+          </div>
+
+          <div>
+            <strong style="font-size:1.08rem; display:block; margin-bottom:10px;">Booking History (${bookings.length})</strong>
+            <div class="history-list">
+              ${bookings.map(b => {
+        const s = state.services.find(x => x.code === b.service_code);
+        const c = state.chefs.find(x => x.baker_id === b.barber_id);
+        return `
+                  <div class="history-row">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong>${b.service_code} | ${s ? esc(s.name) : ""}</strong>
+                        <span class="badge badge-${b.status}">${b.status}</span>
+                      </div>
+                      <div class="tabular" style="font-size:0.84rem; color:var(--text-body); margin-top:2px;">
+                        ${formatPrettyDate(b.date)} | ${b.start_time} - ${b.end_time} WIB | ${c ? esc(c.name) : b.barber_id} | ${formatIDR(b.price)}
+                      </div>
+                    </div>
+                    <div>
+                      ${b.status === "Done" && !b.reviewed
+            ? `<button class="btn btn-outline btn-sm" onclick="openReviewModal('${b.booking_id}','${b.barber_id}','${b.service_code}')"><i class="bi bi-star"></i> Write Review</button>`
+            : b.reviewed
+              ? `<span style="font-size:0.8rem; color:var(--sage); font-weight:600;"><i class="bi bi-patch-check-fill"></i> Reviewed (${b.review ? b.review.rating : 5}/5)</span>`
+              : `<span style="font-size:0.78rem; color:var(--text-muted);">Review opens on Done</span>`}
+                    </div>
+                  </div>
+                `;
+      }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openReviewModal(bid, cid, code) {
+      const s = state.services.find(x => x.code === code);
+      state.reviewTarget = { booking_id: bid, barber_id: cid, wa_number: state.loyaltyWa };
+      state.reviewRating = 5;
+      document.getElementById("reviewMeta").textContent = `${bid} | ${s ? s.name : code}`;
+      document.getElementById("reviewComment").value = "";
+      document.getElementById("reviewCharCount").textContent = "0 / 200";
+      renderReviewStars();
+      document.getElementById("reviewModal").classList.add("open");
+    }
+    function closeReviewModal() { document.getElementById("reviewModal").classList.remove("open"); }
+    function renderReviewStars() {
+      let h = "";
+      for (let i = 1; i <= 5; i++) h += `<button type="button" class="star-pick ${i <= state.reviewRating ? "active" : ""}" onclick="state.reviewRating=${i};renderReviewStars()"><i class="bi ${i <= state.reviewRating ? "bi-star-fill" : "bi-star"}"></i></button>`;
+      document.getElementById("reviewStarPicker").innerHTML = h;
+    }
+    async function submitReview() {
+      const comment = document.getElementById("reviewComment").value.trim();
+      if (!comment) return toast("Please write a short comment.", "error");
+      const btn = document.getElementById("submitReviewBtn"); btn.disabled = true;
+      try {
+        await apiPost("createReview", { ...state.reviewTarget, rating: state.reviewRating, comment });
+        closeReviewModal(); toast("Review published!", "success");
+        await loadInit(); await lookupLoyalty();
+      } catch (e) { toast(e.message, "error"); } finally { btn.disabled = false; }
+    }
+
+    /* ============================================================
+       TAB 5: ADMIN
+       ============================================================ */
+    function renderAdmin() {
+      document.getElementById("adminPinGate").style.display = state.adminAuthed ? "none" : "block";
+      document.getElementById("adminWorkspace").style.display = state.adminAuthed ? "block" : "none";
+      if (!state.adminAuthed) return;
+      const mi = document.getElementById("reportMonthSelect");
+      if (!mi.value) mi.value = formatDateYMD(getWibNow()).slice(0, 7);
+      refreshAdminData();
+    }
+
+    async function submitAdminLogin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (!pin) return toast("Enter PIN.", "error");
+      try {
+        await apiPost("adminLogin", { pin });
+        sessionStorage.setItem("temurasa_admin_pin", pin);
+        state.adminAuthed = true; document.getElementById("adminPinInput").value = "";
+        toast("Admin unlocked.", "success"); renderAdmin();
+      } catch (e) { toast(e.message, "error"); }
+    }
+
+    function adminLogout() { sessionStorage.removeItem("temurasa_admin_pin"); state.adminAuthed = false; renderAdmin(); }
+
+    function switchAdminSubView(sub) {
+      state.adminSub = sub;
+      document.getElementById("adminTabSchedule").className = sub === "schedule" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("adminTabReports").className = sub === "reports" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("adminSubSchedule").style.display = sub === "schedule" ? "block" : "none";
+      document.getElementById("adminSubReports").style.display = sub === "reports" ? "block" : "none";
+      if (sub === "reports") loadFinancialReport();
+    }
+
+    async function refreshAdminData() {
+      try {
+        const res = await apiPost("getAdminBookings", { pin: sessionStorage.getItem("temurasa_admin_pin") || "1234" });
+        state.adminBookings = res.bookings || [];
+        renderAdminTimeline(); renderAdminFilters(); renderAdminTable();
+        if (state.adminSub === "reports") loadFinancialReport();
+      } catch (e) { toast(e.message, "error"); }
+    }
+
+    function renderAdminTimeline() {
+      const ref = formatDateYMD(getOpenReferenceDate());
+      document.getElementById("adminTimelineDate").textContent = `${formatPrettyDate(ref)} | 10:00 to 21:00 WIB`;
+      const hrs = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"];
+      const dayB = state.adminBookings.filter(b => b.date === ref && b.status !== "Cancelled");
+      const head = `<div class="tl-row"><strong style="font-size:0.75rem; color:var(--text-muted);">CHEF</strong><div class="tl-track tabular">${hrs.map(h => `<div style="font-size:0.72rem; text-align:center; color:var(--text-muted); font-weight:600;">${h}</div>`).join("")}</div></div>`;
+      const rows = state.chefs.map(c => {
+        const cells = hrs.map(h => {
+          const hs = timeToMinutes(h);
+          const m = dayB.find(b => b.barber_id === c.baker_id && timeToMinutes(b.start_time) < hs + 60 && timeToMinutes(b.end_time) > hs);
+          return m ? `<div class="tl-cell busy-${m.status}" title="${esc(m.customer_name)} | ${m.service_code}">${m.service_code}</div>` : `<div class="tl-cell">Open</div>`;
+        }).join("");
+        return `<div class="tl-row"><div style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600;"><img src="${c.photo_url}" alt="${esc(c.name)}" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" /><span>${esc(c.name)}</span></div><div class="tl-track">${cells}</div></div>`;
+      }).join("");
+      document.getElementById("adminStationTimeline").innerHTML = head + rows;
+    }
+
+    function renderAdminFilters() {
+      const sts = ["All", "Pending", "Confirmed", "Done", "Cancelled"];
+      document.getElementById("adminStatusFilters").innerHTML = sts.map(st => {
+        const cnt = st === "All" ? state.adminBookings.length : state.adminBookings.filter(b => b.status === st).length;
+        return `<button class="cat-btn ${state.adminFilter === st ? "active" : ""}" onclick="state.adminFilter='${st}';renderAdminFilters();renderAdminTable();">${st} (${cnt})</button>`;
+      }).join("");
+    }
+
+    function renderAdminTable() {
+      const tb = document.getElementById("adminBookingsBody");
+      const list = state.adminFilter === "All" ? state.adminBookings : state.adminBookings.filter(b => b.status === state.adminFilter);
+      if (!list.length) { tb.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:26px; color:var(--text-muted);">No bookings found.</td></tr>`; return; }
+      tb.innerHTML = list.map(b => {
+        const s = state.services.find(x => x.code === b.service_code);
+        const c = state.chefs.find(x => x.baker_id === b.barber_id);
+        const waTxt = encodeURIComponent(`Halo ${b.customer_name}, dari Temu Rasa Studio Margonda. Status reservasi ${b.booking_id} (${b.service_code}, ${b.date} ${b.start_time} WIB): ${b.status}.`);
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${esc(b.booking_id)}</td>
+            <td style="white-space:nowrap;"><div>${b.date}</div><div style="color:var(--text-muted);">${b.start_time} - ${b.end_time} WIB</div></td>
+            <td><div>${esc(b.customer_name)}</div><div style="color:var(--text-muted);">${b.wa_number}</div>${b.notes ? `<div style="color:var(--accent);">${esc(b.notes)}</div>` : ""}</td>
+            <td><div>${b.service_code} ${s ? esc(s.name) : ""}</div><div style="color:var(--text-muted);">${c ? esc(c.name) : b.barber_id}</div></td>
+            <td style="white-space:nowrap;">${formatIDR(b.price)}</td>
+            <td><select class="status-select" onchange="changeStatus('${b.booking_id}', this.value)">${["Pending", "Confirmed", "Done", "Cancelled"].map(st => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
+            <td><a href="https://wa.me/${b.wa_number}?text=${waTxt}" target="_blank" rel="noopener" class="btn btn-wa btn-sm"><i class="bi bi-whatsapp"></i> Chat WA</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function changeStatus(bid, st) {
+      try {
+        const r = await apiPost("updateStatus", { pin: sessionStorage.getItem("temurasa_admin_pin") || "1234", booking_id: bid, status: st });
+        if (r.stampAdded) toast(r.reward ? `Done! +1 Stamp (${r.stamps}/10) | Free S01 Unlocked!` : `Done! +1 Loyalty Stamp (${r.stamps}/10).`, "success");
+        else if (r.stampRemoved) toast(`Status changed to ${st}. Stamp synced (${r.stamps}/10).`, "info");
+        else toast(`Updated ${bid} to ${st}.`);
+        refreshAdminData();
+      } catch (e) { toast(e.message, "error"); refreshAdminData(); }
+    }
+
+    function exportBookingsCSV() {
+      const h = ["booking_id", "date", "start_time", "end_time", "barber_id", "service_code", "customer_name", "wa_number", "price", "status", "notes"];
+      const csv = [h.join(","), ...state.adminBookings.map(b => h.map(k => `"${String(b[k] || "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      const a = document.createElement("a"); a.href = url; a.download = `temu-rasa-${formatDateYMD(getWibNow())}.csv`; a.click(); URL.revokeObjectURL(url);
+      toast("CSV exported.", "success");
+    }
+
+    async function loadFinancialReport() {
+      const m = document.getElementById("reportMonthSelect").value || formatDateYMD(getWibNow()).slice(0, 7);
+      try {
+        const rep = await apiPost("getReport", { pin: sessionStorage.getItem("temurasa_admin_pin") || "1234", month: m });
+        renderReport(rep);
+      } catch (e) { toast(e.message, "error"); }
+    }
+
+    function showTip(evt, txt) {
+      const tip = document.getElementById("chartTip");
+      const w = tip.parentElement.getBoundingClientRect(), pt = evt.target.getBoundingClientRect();
+      tip.textContent = txt; tip.style.left = (pt.left - w.left + pt.width / 2) + "px"; tip.style.top = (pt.top - w.top) + "px"; tip.style.opacity = "1";
+    }
+    function hideTip() { document.getElementById("chartTip").style.opacity = "0"; }
+
+    function renderReport(rep) {
+      document.getElementById("reportKpiGrid").innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">Monthly Revenue</div><div class="kpi-value">${formatIDR(rep.revenue)}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Completed Classes</div><div class="kpi-value">${rep.completedCount}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Cancellation Rate</div><div class="kpi-value">${rep.cancellationRate}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Active Members</div><div class="kpi-value">${rep.activeMembers}</div></div>
+      `;
+
+      const pts = rep.dailyTrend || [];
+      const ch = document.getElementById("dailyIncomeChart");
+      if (!pts.length) ch.innerHTML = `<div class="empty-state">No completed revenue for ${rep.month}.</div>`;
+      else {
+        const w = 520, h = 210, pL = 44, pR = 20, pT = 18, pB = 32;
+        const maxR = Math.max(...pts.map(p => p.revenue), 100000), pW = w - pL - pR, pH = h - pT - pB;
+        const cs = pts.map((p, i) => ({ ...p, x: pts.length === 1 ? pL + pW / 2 : pL + (i / (pts.length - 1)) * pW, y: pT + pH - (p.revenue / maxR) * pH }));
+        const lp = cs.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+        const ap = `${lp} L${cs[cs.length - 1].x.toFixed(1)},${(pT + pH).toFixed(1)} L${cs[0].x.toFixed(1)},${(pT + pH).toFixed(1)} Z`;
+        ch.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
+            <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C86D51" stop-opacity="0.26"/><stop offset="100%" stop-color="#C86D51" stop-opacity="0.02"/></linearGradient></defs>
+            ${[0, 0.5, 1].map(r => { const y = pT + pH - r * pH; return `<line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/><text x="${pL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)">${Math.round((maxR * r) / 1000)}k</text>`; }).join("")}
+            <path d="${ap}" fill="url(#gArea)"/>
+            <path d="${lp}" fill="none" stroke="#C86D51" stroke-width="2.5" stroke-linecap="round"/>
+            ${cs.map(c => `<g><circle cx="${c.x}" cy="${c.y}" r="5" fill="#C86D51" stroke="var(--bg-surface)" stroke-width="2" style="cursor:pointer;" onmouseenter="showTip(event,'${c.date} | ${formatIDR(c.revenue)}')" onmouseleave="hideTip()"/><text x="${c.x}" y="${h - 10}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${c.date.slice(5)}</text></g>`).join("")}
+          </svg>
+        `;
+      }
+
+      const top = rep.topClasses || [];
+      document.getElementById("topClassesChart").innerHTML = top.length ? top.map(t => `
+        <div class="bar-row">
+          <div class="bar-head tabular"><span><strong>${t.code}</strong> ${esc(t.name)}</span><span style="color:var(--sage); font-weight:600;">${t.count}x (${formatIDR(t.revenue)})</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(12, Math.round((t.count / Math.max(...top.map(x => x.count), 1)) * 100))}%;"></div></div>
+        </div>
+      `).join("") : `<div class="empty-state">No completed classes yet.</div>`;
+
+      document.getElementById("chefPerfBody").innerHTML = (rep.chefPerformance || []).map(c => `
+        <tr>
+          <td><div style="display:flex; align-items:center; gap:10px;"><img src="${c.photo_url}" alt="${esc(c.name)}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" /><strong>${esc(c.name)}</strong></div></td>
+          <td>${esc(c.specialty)}</td>
+          <td>${c.completed} classes</td>
+          <td><strong>${formatIDR(c.revenue)}</strong></td>
+          <td>${renderStars(c.rating)} <strong style="margin-left:4px;">${c.rating}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    async function loadInit() {
+      try {
+        const [svcs, chefs] = await Promise.all([apiGet("getServices"), apiGet("getBarbers")]);
+        if (Array.isArray(svcs) && svcs.length) state.services = svcs.map(s => ({ ...(DEFAULT_SERVICES.find(d => d.code === s.code) || DEFAULT_SERVICES[0]), ...s }));
+        if (Array.isArray(chefs) && chefs.length) state.chefs = chefs.map(c => ({ ...(DEFAULT_CHEFS.find(d => d.baker_id === c.baker_id) || DEFAULT_CHEFS[0]), ...c }));
+        if (IS_DEMO_MODE) {
+          state.reviews = getDB().reviews || [];
+        } else {
+          try {
+            const revs = await apiGet("getReviews");
+            if (Array.isArray(revs)) state.reviews = revs;
+          } catch (_) { }
+        }
+      } catch (e) { toast("Offline mode active: " + e.message); }
+      renderCategoryStrip(); renderCatalog(); renderReviews();
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeReviewModal(); } });
+    document.addEventListener("DOMContentLoaded", () => { loadInit(); });
+  </script>
+</body>
+
+</html>
